@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratório Online de Construções Rurais e Ambiência</title>
 <meta name="claude:search" content="Simulador didático de instalações para bovinos de leite e de corte, aves de corte e de postura, suínos, ovinos, caprinos, equinos e bubalinos. O aluno muda orientação, pé-direito, telha, beiral, abertura lateral e ventilação, e vê o sol entrar no corte do galpão, o ITGU, a temperatura de globo e a carga térmica radiante ao longo do dia. O clima vem da cidade e da data escolhidas. Tem comparação de cenários e atividades de aula. Cada instalação aparece em 3D isométrico, como uma maquete.">
+<link rel="modulepreload" href="js/cena3d.js?v=2"><link rel="modulepreload" href="js/bichos3d.js"><link rel="modulepreload" href="js/three.module.min.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* a paleta escura vale em todos os aparelhos; as cores claras ficam só para a etiqueta branca do globo */
@@ -30,7 +31,7 @@ header{background:var(--marca);color:#fff;padding-block:18px;text-align:center;t
 #cena{display:block;width:100%;height:clamp(225px,36vw,430px)}
 #cena text,#frente text{font:600 13px var(--letra)}#cena .hora{paint-order:stroke;stroke-width:3px;stroke-opacity:.35;stroke-linejoin:round}
 #frente .p{font-size:11px;stroke-width:2.5px}#frente .rot{fill:#fff;stroke:#0c2a1b;stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
-#corte{position:relative;overflow:hidden}#tres{position:absolute;left:0;top:0;width:100%;height:100%}#cena{position:relative}@media(max-width:820px){#corte #perto{min-height:44px;font-size:13px;padding:0 9px;left:6px;top:6px}}#perto{position:absolute;left:10px;top:10px;z-index:1;font-size:14px;padding:0 12px;border-color:#0c2a1b;background:#f7f1e8;color:#0c2a1b}#frente .r3{paint-order:stroke;stroke-width:3.5px;stroke-linejoin:round}@media(max-width:820px){.d3 #cena{height:clamp(225px,min(80vw,37dvh),430px)}}#dizu2{display:none}@media(max-width:575px){#dizu{display:none!important}#dizu2{display:block}}#ar,#frente{position:absolute;left:0;top:0;pointer-events:none}#frente{width:100%;height:100%}
+#corte{position:relative;overflow:hidden}#tres{position:absolute;left:0;top:0;width:100%;height:100%}#cena{position:relative}@media(max-width:820px){#corte #perto{min-height:44px;font-size:13px;padding:0 9px;left:6px;top:6px}}#perto{position:absolute;left:10px;top:10px;z-index:1;font-size:14px;padding:0 12px;border-color:#0c2a1b;background:#f7f1e8;color:#0c2a1b}#frente .r3{paint-order:stroke;stroke-width:3.5px;stroke-linejoin:round}@media(max-width:820px){.d3 #cena{height:clamp(225px,min(80vw,37dvh),430px)}}#montando{display:none}.espera #montando{display:block;position:absolute;inset:0;margin:auto;height:1.5em;text-align:center;font-weight:600;animation:surge .3s .4s both}@keyframes surge{from{opacity:0}}.espera #globo{visibility:hidden!important}#dizu2{display:none}@media(max-width:575px){#dizu{display:none!important}#dizu2{display:block}}#ar,#frente{position:absolute;left:0;top:0;pointer-events:none}#frente{width:100%;height:100%}
 #globo{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color-scheme:light}#globo.pega{cursor:grabbing}
 #globo:focus{outline:none}#globo:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 #globo svg{position:absolute;left:26px;top:26px;overflow:visible;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#globo #haste{stroke:#0c2a1b;stroke-width:4.5}
@@ -65,7 +66,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 <main>
 <section class="band" id="lab">
  <div id="stage">
-  <div id="corte"><canvas id="tres" aria-hidden="true" hidden></canvas><svg id="cena" role="img" aria-label="Corte transversal do galpão, com o comprimento para o fundo, a posição do sol, o arco do sol no dia, a área ensolarada e setas de calor da telha, do piso e do sol para o animal"></svg>
+  <div id="corte" class="d3 espera"><p id="montando">Montando a instalação em 3D…</p><canvas id="tres" aria-hidden="true" hidden></canvas><svg id="cena" role="img" aria-label="Corte transversal do galpão, com o comprimento para o fundo, a posição do sol, o arco do sol no dia, a área ensolarada e setas de calor da telha, do piso e do sol para o animal"></svg>
    <canvas id="ar" aria-hidden="true"></canvas><button id="perto" type="button" hidden></button><svg id="frente" aria-hidden="true"></svg>
    <div id="globo" role="slider" tabindex="0" aria-label="Globo negro, posição no galpão" aria-valuemin="-100" aria-valuemax="100">
     <svg width="1" height="1" aria-hidden="true"><path id="haste"/><path id="haste2"/><path d="M-17-5l-5 5 5 5M17-5l5 5-5 5"/><circle r="9"/><circle cx="-3" cy="-3.2" r="2.3"/></svg>
@@ -483,6 +484,7 @@ function arco(PX,w,h,cor,teto){
 // Medidas do telhado: inclinação, altura da cumeeira, meia abertura do lanternim, altura do telhado nela e quanto o lanternim sobe (Embrapa: 5% da largura, no mínimo 40 cm).
 const telhadoDe=s=>{const inc=(s.inc??30)/100,ul=s.tunel?0:(s.lan||0)/2,rg=s.pd+inc*s.larg/2;return{inc,rg,ul,yl:rg-inc*ul,hl:ul?Math.max(.4,.05*s.larg):0}};
 function cena(r){
+ if(espera3){fundo3(r);return}
  if(HOJE3()){cena3(r);return}
  const el=$('cena'),lw=el.clientWidth;if(!lw)return;
  // em desenho grande, textos, sol e setas crescem junto: zm é quantos pixels vale cada unidade do desenho
@@ -578,12 +580,14 @@ function cena(r){
 // O modelo usa um só vento em todo o galpão e não dá a direção: da esquerda para a direita é convenção.
 let arK='',arT=0,arId=0,arEsp=0,arD=0,arVe=true;
 function poeAr(){
+ if(!geo)return;
  if(geo.px){if(!arId&&!arEsp)pintaAr3();return}
  const{W,H,u}=geo,cx=geo.cx*u,sc=geo.sc*u,y0=geo.y0*u,k=[cx,sc,y0,W,H].join(),e=$('ar');
  if(k!=arK){arK=k;const d=Math.min(2,window.devicePixelRatio||1),w=W*sc,h=H*sc;e.width=Math.round(w*d);e.height=Math.round(h*d);e.style.cssText=`width:${w}px;height:${h}px;transform:translate(${cx-w/2}px,${y0-h}px)`;pintaAr();return}
  if(!arId&&!arEsp)pintaAr();
 }
 function pintaAr(){
+ if(!geo)return;
  if(geo.px){pintaAr3();return}
  const{W,H,v,u}=geo,sc=geo.sc*u,e=$('ar'),c=e.getContext('2d'),d=e.width/(W*sc);
  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W*sc,H*sc);if(!V.ar)return;
@@ -598,7 +602,7 @@ function pintaAr(){
 }
 // Cerca de 30 quadros por segundo bastam para o ar e poupam a bateria do celular
 function sopra(){
- const t=performance.now();arId=0;arD+=geo.v*Math.min(250,t-arT)/1000;arT=t;pintaAr();
+ const t=performance.now();arId=0;if(geo)arD+=geo.v*Math.min(250,t-arT)/1000;arT=t;pintaAr();
  arEsp=setTimeout(()=>{arEsp=0;arId=requestAnimationFrame(sopra)},Math.max(28,anim?3*anim.custo:0));
 }
 // Com "reduzir movimento", os riscos ficam parados e só o comprimento muda. Fora da tela, nada roda.
@@ -798,11 +802,18 @@ let salvo={};try{salvo=JSON.parse(localStorage.getItem('lab-ambiencia-2'))||{}}c
 const ini=d=>{if(!d?.S)d=salvo;if(d?.S?.api){S={...INI,...d.S};G=d.G||null;if(Math.abs(d.P)<=100)P=d.P;for(const k in V)if(typeof d.V?.[k]=='boolean')V[k]=d.V[k];mostra()}por();if(!d?.S?.api)muda({data:iso(new Date())})};
 // ---- Desenho isométrico 3D ----
 // Usa js/cena3d.js. Onde o aparelho não tem WebGL, ou a espécie ainda não tem o desenho 3D, vale o corte em SVG acima.
-let C3=null,zoom=0,zoomA=0,zoomT=0;const HOJE3=()=>C3&&C3.tem(S.esp);
+// espera3: o 3D ainda está carregando. O corte em SVG só aparece depois disso, e só se o 3D não abrir.
+let espera3=true,C3=null,zoom=0,zoomA=0,zoomT=0;const HOJE3=()=>C3&&C3.tem(S.esp);
 let azK='',azV=.66;
 // a vista fica do lado que mais abre o arco do dia e deixa o sol para trás do galpão
 function azimute(){const k=[S.n,S.lat,S.ori].join();if(k==azK)return azV;azK=k;const D=[];for(let t=5;t<=19;t+=.5){const z=sol(S,t);if(z.U>.02)D.push([z.P,longe(z)])}
  const nota=a=>{const X=D.map(([p,l])=>p*Math.cos(a)+l*Math.sin(a)),F=D.reduce((s,[p,l])=>s+p*Math.sin(a)-l*Math.cos(a),0)/D.length;return Math.max(...X)-Math.min(...X)-.8*F};return azV=nota(-.66)>nota(.66)+.05?-.66:.66}
+// céu atrás da maquete, conforme a altura do sol e as nuvens
+function fundo3(r){
+ const nb=Math.min(1,r.nub),up=Math.max(0,Math.min(1,(r.z.U+.12)/.5)),cor=up>.45?'#1c2a33':'#f7f1e8',halo=up>.45?'#eeebda':'#14231b';
+ $('corte').style.background=`linear-gradient(${mix([16,28,24],[222-14*nb,232-12*nb,226-6*nb],up)},${mix([30,46,38],[240,236,218],up)})`;$('montando').style.color=cor;
+ return{up,cor,halo};
+}
 function cena3(r){
  const el=$('cena'),lw=el.clientWidth,lh=el.clientHeight;if(!lw)return;
  const zm=Math.max(1,Math.sqrt(lw/760)),w=lw/zm,h=lh/zm,vb=`0 0 ${w} ${h}`;for(const s of[el,$('frente')])if(s.getAttribute('viewBox')!=vb)s.setAttribute('viewBox',vb);
@@ -810,8 +821,7 @@ function cena3(r){
  const am=w>=560,vi=C3.vista(S,r,lw,lh,azimute(),zoomA),lu=vi.lu,ZV=lu.z,ya=lu.y,vira=lu.lado,px=(x,y,z=ZV)=>{const p=vi.proj(x,y,z);return[p[0]/zm,p[1]/zm]},sc=vi.e/zm,W=S.larg,b=S.bei,H=S.pd,tl=telhadoDe(S);
  vi.longe=longe(r.z);
  geo={w,h,sc:sc*Math.cos(vi.az),u:zm,vaca:lu.x,W,H,v:r.v,zg:S.zg||1.2,zv:ZV,tunel:!!S.tunel,ql:r.ql,tl,px,az:vi.az,y0:0,cx:0};poeGlobo();poeAr();
- const nb=Math.min(1,r.nub),up=Math.max(0,Math.min(1,(r.z.U+.12)/.5)),enc=r.nub*.32,cor=up>.45?'#1c2a33':'#f7f1e8',halo=up>.45?'#eeebda':'#14231b';
- $('corte').style.background=`linear-gradient(${mix([16,28,24],[222-14*nb,232-12*nb,226-6*nb],up)},${mix([30,46,38],[240,236,218],up)})`;
+ const enc=r.nub*.32,{up,cor,halo}=fundo3(r);
  const ceuP=z=>[z.P*vi.Rs,z.U*vi.Rs,vi.zc-longe(z)*vi.Rs],arcoK=[S.n,S.lat,S.ori].join();
  C3.quadro({S,r,cor:TELHAS[S.telha].c,up,enc,noite:!r.dia,arcoK,
   arcoP:()=>{const p=[];for(let t=4;t<=20;t+=.25){const z=sol(S,t);if(z.U>.005)p.push(ceuP(z))}return p},
@@ -859,9 +869,9 @@ function pintaAr3(){
   const s=((i*.7549+.31)%1*F+arD*vl/Math.max(.15,v))%F,z=-.3-C3.FD*.75*((i*.3819+.4)%1),em=s=>{s=Math.max(0,Math.min(l[0]+l[1],s));const j=s>l[0]?1:0,u=(s-(j?l[0]:0))/l[j];return px(P[j][0]+(P[j+1][0]-P[j][0])*u,P[j][1]+(P[j+1][1]-P[j][1])*u,z)};
   c.globalAlpha=.9*Math.max(0,Math.min(1,s/.5,(F-s)/.4));c.beginPath();c.moveTo(...em(s-Ll));if(s-Ll<l[0]&&s>l[0])c.lineTo(...em(l[0]));c.lineTo(...em(s));c.stroke()}
 }
-function modo(){const t=HOJE3();$('n-3d').hidden=!t;$('perto').hidden=$('tres').hidden=!t;$('corte').classList.toggle('d3',!!t);if(!t)$('corte').style.background='';$('perto').textContent=zoom?'Ver o galpão todo':'Ver '+E().a+' '+E().s+' de perto';$('perto').setAttribute('aria-pressed',!!zoom)}
+function modo(){const t=HOJE3();$('n-3d').hidden=!t;$('perto').hidden=$('tres').hidden=!t;$('corte').classList.toggle('d3',!!t||espera3);$('corte').classList.toggle('espera',espera3);if(!t&&!espera3)$('corte').style.background='';$('perto').textContent=zoom?'Ver o galpão todo':'Ver '+E().a+' '+E().s+' de perto';$('perto').setAttribute('aria-pressed',!!zoom)}
 $('perto').onclick=()=>{zoom=zoom?0:1;modo();if(calmo.matches){zoomA=zoom;desenha();return}cancelAnimationFrame(zoomT);const a=zoomA,t0=performance.now(),f=()=>{const t=Math.min(1,(performance.now()-t0)/420);zoomA=a+(zoom-a)*t;desenha();if(t<1)zoomT=requestAnimationFrame(f)};f()};
-import('./js/cena3d.js?v=2').then(m=>{C3=m.cria($('tres'));$('tres').addEventListener('webglcontextlost',()=>{C3=null;modo();desenha()});modo();desenha()}).catch(e=>{C3=null;console.warn('Sem 3D neste aparelho, vale o corte em SVG.',e.message);modo();desenha()});
+import('./js/cena3d.js?v=2').then(m=>{C3=m.cria($('tres'));espera3=false;$('tres').addEventListener('webglcontextlost',()=>{C3=null;modo();desenha()});modo();desenha()}).catch(e=>{C3=null;espera3=false;console.warn('Sem 3D neste aparelho, vale o corte em SVG.',e.message);modo();desenha()});
 mostra();por();hot?.ready?hot.ready(ini):ini(hot?.data);
 }
 </script>
