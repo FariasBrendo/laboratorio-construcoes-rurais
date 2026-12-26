@@ -5,6 +5,7 @@ import*as T from'./three.module.min.js';
 import{FORMAS,malha}from'./bichos3d.js';
 import{veste}from'./materiais3d.js';
 import{vive}from'./vaca3d.js';
+import{bioma,BIOMAS,PLANTAS,planta,silhueta}from'./paisagem.js';
 const EL=30*Math.PI/180,FD=9; // elevação da vista e comprimento da fatia
 // Por espécie. z: plano do animal principal. corte: onde o telhado opaco começa. larg: largura mínima do terreno. sobe: altura do piso acima do chão.
 // h e hc: tamanho da malha (cm) do animal principal e dos companheiros. perto: quanto a vista aproxima, em relação à vaca.
@@ -22,7 +23,7 @@ export function cria(canvas){
  const R=new T.WebGLRenderer({canvas,antialias:true,alpha:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
  const cena=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,200),fixo=new T.Group();let obra=new T.Group(),ceu=new T.Group();cena.add(obra,ceu,fixo);
  const M=(c,o)=>new T.MeshLambertMaterial({color:c,...o});
- const MAD=veste(M('#b9824c'),'madeira',1.1,.95,true),CONC=veste(M('#d3ccbb'),'concreto',2.2,.75),ALV=veste(M('#f0e7d2'),'concreto',1.6,.4),VIDRO=M('#f0e7d2',{transparent:true,opacity:.38,depthWrite:false}),PALHA=veste(M('#d9bd80'),'cama',1.3,.85),METAL=M('#dfe5e6'),RACAO=M('#7f9a3c'),GRAMA=veste(M('#8fb552'),'grama',2.4,.7),TERRA=[veste(M('#a9784a'),'terra',2,.8),veste(M('#7d5533'),'terra',2.6,.8)],FOLHA=M('#6a9640',{flatShading:true}),TRONCO=M('#6b4d33'),ESCURO=M('#3d4a4e'),TUFO=M('#fff');
+ const MAD=veste(M('#b9824c'),'madeira',1.1,.95,true),CONC=veste(M('#d3ccbb'),'concreto',2.2,.75),ALV=veste(M('#f0e7d2'),'concreto',1.6,.4),VIDRO=M('#f0e7d2',{transparent:true,opacity:.38,depthWrite:false}),PALHA=veste(M('#d9bd80'),'cama',1.3,.85),METAL=M('#dfe5e6'),RACAO=M('#7f9a3c'),GRAMA=veste(M('#8fb552'),'grama',2.4,.7),TERRA=[veste(M('#a9784a'),'terra',2,.8),veste(M('#7d5533'),'terra',2.6,.8)],ESCURO=M('#3d4a4e'),TUFO=M('#fff');
  const CASTOR=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide}); // não aparece, só faz sombra
  const PELE=M('#fff',{vertexColors:true}),OLHO=M('#0a0706'),BRINCO=M('#f2b72b');
  const caixa=new T.BoxGeometry(1,1,1);
@@ -37,6 +38,9 @@ export function cria(canvas){
  const DISCO=new T.MeshBasicMaterial({color:'#ffc421',transparent:true}),HALO=new T.MeshBasicMaterial({color:'#ffc421',transparent:true,depthWrite:false}),LINHA=new T.MeshBasicMaterial({color:'#1c2a33',transparent:true,opacity:.6}),ANEL=new T.MeshBasicMaterial({color:'#1c2a33',transparent:true,opacity:.28});
  const disco=new T.Mesh(new T.SphereGeometry(.55,24,16),DISCO),halo=new T.Mesh(new T.CircleGeometry(.95,32),HALO);fixo.add(disco,halo);disco.userData.p=halo.userData.p='sol';
  const FAIXA=new T.MeshBasicMaterial({color:'#ffcf3a',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),faixa=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),FAIXA);fixo.add(faixa);
+ // mapa de calor: uma cor por posição na largura do galpão, estendida pelo comprimento
+ const NM=48,DADO=new Uint8Array(NM*4),TMAPA=new T.DataTexture(DADO,NM,1);TMAPA.colorSpace=T.SRGBColorSpace;TMAPA.magFilter=TMAPA.minFilter=T.LinearFilter;
+ const mapa3=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:TMAPA,transparent:true,opacity:.8,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}));mapa3.visible=false;mapa3.renderOrder=1;fixo.add(mapa3);
  // feixe: por onde o sol passa entre a mureta e o beiral, no corte onde está o animal
  const FEIXE=new T.MeshBasicMaterial({color:'#ffcf3a',transparent:true,depthWrite:false,side:T.DoubleSide}),feixe=new T.Mesh(new T.BufferGeometry(),FEIXE);feixe.renderOrder=2;fixo.add(feixe);
  const poeFeixe=(S,r,z)=>{const w=S.larg/2,X=w+S.bei,k=r.k;feixe.visible=r.dia&&r.dni>0&&k>.02;if(!feixe.visible)return;
@@ -45,7 +49,7 @@ export function cria(canvas){
  // animais
  const GB=new Map(),geoB=(k,h)=>{const c=k+h;if(!GB.has(c))GB.set(c,malha(k,h));return GB.get(c)};
  const bicho=(k,h)=>{const g=new T.Group(),F=FORMAS[k],a=parte;parte='animal';poe(geoB(k,h),PELE,0,0,0,true,g);for(const[x,y,z,r]of F.olhos)for(const s of[-1,1])poe(new T.SphereGeometry(r/100,12,8),OLHO,x/100,y/100,s*z/100,false,g);if(F.brinco)box(.07,.07,.012,BRINCO,...F.brinco.map(v=>v/100),false,g);parte=a;return g};
- const COR=new T.Color();const RAIO=new T.Raycaster();let principal=null,qual='',vivaP=null,rebanho=[];
+ const COR=new T.Color();const RAIO=new T.Raycaster();let principal=null,qual='',vivaP=null,rebanho=[],verde=[],balanco=0;
  // cobertura: telhas de barro uma a uma; as outras, chapas onduladas ou trapezoidais
  const casca=(()=>{const g=new T.CylinderGeometry(.115,.098,.425,7,1,true,0,Math.PI);g.rotateY(-Math.PI/2);return g})();
  // duas águas entre as distâncias u0 e u1 do eixo; rg é a altura em que as duas se encontram
@@ -121,16 +125,17 @@ export function cria(canvas){
     // dois animais na aguada: a água cobre as pernas e parte do corpo
     for(const[X,z,a]of[[x-.5,-3.4,.7],[x+.4,-5.8,2.7]]){const g=mais('bufalo',hc,X,-.92,z,a);}
     parte='cerca';const a=Bx/2-.3;for(const[p,q]of[[[-a,-FD-.7],[a,-FD-.7]],[[lado*a,.7],[lado*a,-FD-.7]]]){const n=Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/2.4);for(let i=0;i<=n;i++)box(.12,1.4,.12,ESC,p[0]+(q[0]-p[0])*i/n,.58,p[1]+(q[1]-p[1])*i/n,false);for(const y of[.3,.65,1,1.2])viga([p[0],y,p[1]],[q[0],y,q[1]],.022,.022,ACO)}}};
- function galpao(S,r,cor,az){
-  for(const o of obra.children){if(o.isInstancedMesh)o.dispose();if(o.geometry&&o.geometry!=caixa&&o.geometry!=casca)o.geometry.dispose()}
+ function galpao(S,r,cor,az,bi){const PA=BIOMAS[bi];GRAMA.color.set(PA.grama);TERRA.forEach((m,i)=>m.color.set(PA.terra[i]));
+  obra.traverse(o=>{if(o.userData.p=='arvore'&&o.geometry)o.geometry.dispose()});for(const o of obra.children){if(o.isInstancedMesh)o.dispose();if(o.geometry&&o.geometry!=caixa&&o.geometry!=casca)o.geometry.dispose()}
   cena.remove(obra);obra=new T.Group();cena.add(obra);
   const W=S.larg,b=S.bei,H=S.pd,tg=S.inc/100,rg=H+tg*W/2,ul=S.tunel?0:S.lan/2,hl=ul?Math.max(.4,.05*W):0,Bx=v.Bx,m=r.m,lado=Math.sign(az);const k_=S.esp,p=por(k_),g0=-p.sobe,CORTE=p.corte;
   // terreno em corte
   parte=k_=='corte'?'curral':'terreno';  const zc=(1-FD-1)/2,Lz=FD+2;for(const[h,y,q]of[[.4,-.32,GRAMA],[.45,-.745,TERRA[0]],[.45,-1.195,TERRA[1]]])box(Bx,h,Lz,q==GRAMA&&k_=='corte'?BARRO:q,0,y+g0,zc,false);
   const rnd=sorte(11),im=new T.InstancedMesh(new T.ConeGeometry(.024,.2,3).translate(0,.09,0),TUFO,420),o=new T.Object3D(),c=new T.Color();let n=0;
-  for(let i=0;i<6000&&n<420;i++){const x=(rnd()-.5)*(Bx-.2),z=zc+(rnd()-.5)*(Lz-.2);if(Math.abs(x)<W/2+.3&&z<.25&&z>-FD-.25||k_=='corte'||k_=='bufalo'&&Math.hypot((x-lado*(W/2+b+3))/2.9,(z+4.5)/3.6)<1)continue;o.position.set(x,-.12+g0,z);o.rotation.set((rnd()-.5)*.8,rnd()*6,(rnd()-.5)*.8);o.scale.setScalar(.6+rnd()*.9);o.updateMatrix();im.setMatrixAt(n,o.matrix);im.setColorAt(n++,c.set(['#5f8a2c','#7fa53f','#9db455'][n%3]))}
+  for(let i=0;i<6000&&n<420;i++){const x=(rnd()-.5)*(Bx-.2),z=zc+(rnd()-.5)*(Lz-.2);if(Math.abs(x)<W/2+.3&&z<.25&&z>-FD-.25||k_=='corte'||k_=='bufalo'&&Math.hypot((x-lado*(W/2+b+3))/2.9,(z+4.5)/3.6)<1)continue;o.position.set(x,-.12+g0,z);o.rotation.set((rnd()-.5)*.8,rnd()*6,(rnd()-.5)*.8);o.scale.setScalar(.6+rnd()*.9);o.updateMatrix();im.setMatrixAt(n,o.matrix);im.setColorAt(n++,c.set(PA.tufo[n%3]))}
   im.count=n;im.receiveShadow=true;im.userData.p='terreno';obra.add(im);
-  if((Bx-W)/2-b>1.6&&k_!='corte'){const x=-lado*(Bx/2-1),z=-FD-.1;parte='arvore';poe(new T.CylinderGeometry(.09,.14,1.5,8),TRONCO,x,.6+g0,z,false);for(const[a,d,e,q]of[[0,2,0,.8],[.45,1.7,.2,.6],[-.4,1.65,.1,.6],[.1,2.55,-.1,.55]])poe(new T.IcosahedronGeometry(q,1),FOLHA,x+a,d+g0,z+e,false)}
+  // plantas da região nos cantos do fundo, onde não encostam no beiral
+  verde=[];if(k_!='corte')PLANTAS[bi].forEach((q,i)=>{const s=i==1?lado:-lado,z=i==2?-FD*.45:-FD-.45;if(!q||i==2&&(Bx-W)/2-b<2.4||s==lado&&['bufalo','caprino'].includes(k_))return;const g=planta(q,(i*.37+.3)%1);g.position.set(s*(Bx/2-.65),-.12+g0,z);g.rotation.order='ZYX';g.rotation.y=i*1.9;obra.add(g);verde.push(g)});
   const AC=k_=='frango'?ACO:MAD;
   // estrutura
   parte='pe';  for(let i=0;i<4;i++){const z=-i*FD/3;for(const s of[-1,1]){box(.16,H,.16,AC,s*W/2,H/2,z);if(m<.05)box(.3,.3,.3,ALV,s*W/2,.15,z)}
@@ -162,7 +167,7 @@ export function cria(canvas){
    if(Math.abs(a)>.01){v.g.rotation.y+=Math.sign(a)*gi;andou=true}const vai=longe&&Math.abs(a)<.5;if(vai){v.g.position.x+=Math.sign(f)*Math.min(Math.abs(f),d*1.1);andou=true}v.anda+=((vai||Math.abs(a)>.05?1:0)-v.anda)*Math.min(1,d*8);v.mexe(d)}return andou}
  const eixo=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
  const api={
-  tem:k=>!!FORMAS[k],FD,por,lugar,
+  tem:k=>!!FORMAS[k],FD,NM,bioma,BIOMAS,silhueta,por,lugar,temPlanta:()=>verde.length>0,
   // Enquadramento: devolve a projeção usada pelas etiquetas, setas e riscos de ar. zoom vai de 0 (tudo) a 1 (animal)
   vista(S,r,w,h,az,zoom){
    const p=por(S.esp),lu=lugar(S,r),alt=FORMAS[S.esp].max[1]/100,Bx=Math.max(17,S.larg+2*S.bei+3,p.larg?p.larg(S.larg,S.bei):0),zc=-FD/2,Rs=Math.hypot(Bx/2,FD/2+1)+.35,s=Math.sin(EL),c=Math.cos(EL),am=w>=560;
@@ -173,9 +178,9 @@ export function cria(canvas){
    return v={Bx,zc,Rs,e,w,h,az,t,D,dv,k,uv,p,lu,proj:(x,y,z)=>{const p=[x-t[0],y-t[1],z-t[2]];return[w/2+eixo(p,rv)*e,h/2+dv-eixo(p,uv)*e]}}},
   // um ponto do céu está escondido atrás do galpão?
   escondido(p,S){const X=S.larg/2+S.bei,Hh=S.pd+(S.inc/200-.03)*S.larg+(S.lan&&!S.tunel?Math.max(.4,.05*S.larg):0),lo=[-X,-v.p.sobe,-FD],hi=[X,Hh,0];let a=0,b=99;for(let i=0;i<3;i++){const u=(lo[i]-p[i])/v.D[i],q=(hi[i]-p[i])/v.D[i];a=Math.max(a,Math.min(u,q));b=Math.min(b,Math.max(u,q))}return a<b},
-  quadro({S,r,cor,up,enc,arcoK,arcoP,horas,semFaixa,claro=up>.45,grau=-1,parada=true}){
+  quadro({S,r,cor,up,enc,arcoK,arcoP,horas,semFaixa,claro=up>.45,grau=-1,parada=true,mapa=null,bi='C'}){
    const{w,h,e,az,t,D,dv}=v,d=Math.min(2,window.devicePixelRatio||1);if(R.getPixelRatio()!=d)R.setPixelRatio(d);const z=R.getSize(new T.Vector2());if(z.x!=w||z.y!=h)R.setSize(w,h,false);
-   const k=[S.esp,S.larg,S.bei,S.pd,S.ab,S.telha,S.inc,S.lan,S.fan>0,Math.sign(az),S.esp=='postura'||S.esp=='equino'?v.lu.x:['frango','suino','ovino','caprino'].includes(S.esp)?Math.round(v.lu.x*2):0].join();if(k!=K){K=k;galpao(S,r,cor,az)}
+   const k=[bi,S.esp,S.larg,S.bei,S.pd,S.ab,S.telha,S.inc,S.lan,S.fan>0,Math.sign(az),S.esp=='postura'||S.esp=='equino'?v.lu.x:['frango','suino','ovino','caprino'].includes(S.esp)?Math.round(v.lu.x*2):0].join();if(k!=K){K=k;galpao(S,r,cor,az,bi)}
    if(arcoK+v.Rs+v.p.sobe!=Kc){Kc=arcoK+v.Rs+v.p.sobe;arco(arcoP(),horas())}
    if(qual!=S.esp){if(principal)fixo.remove(principal);principal=bicho(qual=S.esp,v.p.h);fixo.add(principal);if(vivaP)vivaP.fim();vivaP=S.esp=='leite'?vive(principal):null}principal.position.set(v.lu.x,v.lu.y+(v.lu.y?0:.05),v.lu.z);principal.rotation.y=v.lu.lado<0?Math.PI:0;
    const P=r.z.P,U=r.z.U,Lg=v.longe,on=U>.02;
@@ -187,11 +192,14 @@ export function cria(canvas){
    ceu.visible=v.k<.6;disco.visible=halo.visible=U>0&&v.k<.6;LINHA.color.set(claro?'#23352b':'#f7f1e8');ANEL.color.copy(LINHA.color);
    faixa.visible=r.lit>0&&!semFaixa;if(r.lit>0){const a=Math.max(-S.larg/2,r.x0),c=Math.min(S.larg/2,r.x1);faixa.scale.set(c-a,1,FD);faixa.position.set(r.sg*(a+c)/2,.055,-FD/2);FAIXA.opacity=.42*(1-enc*.7)}
    poeFeixe(S,r,v.lu.z-.55);FEIXE.opacity=.2*(1-enc*.7);if(semFaixa)feixe.visible=false;
+   mapa3.visible=!!mapa;if(mapa){mapa.forEach((c,i)=>DADO.set([...c,255],i*4));TMAPA.needsUpdate=true;mapa3.scale.set(S.larg-.1,1,FD-.05);mapa3.position.set(0,.06,-FD/2);faixa.visible=feixe.visible=false}
    procura(S,r,grau,parada);
    const cx=w/2/e,cy=h/2/e,o=dv/e;Object.assign(cam,{left:-cx,right:cx,top:cy+o,bottom:-cy+o});cam.position.set(...t.map((q,i)=>q+D[i]*80));cam.lookAt(...t);cam.updateProjectionMatrix();cam.updateMatrixWorld();halo.quaternion.copy(cam.quaternion);R.shadowMap.needsUpdate=true;R.render(cena,cam)},
   // um quadro da vaca respirando, d segundos depois do último: não refaz a cena nem a sombra, a não ser que alguma esteja andando.
   // Com pinta=false só mexe os animais, porque a animação do dia já desenha a cena.
-  vida(d,pinta=true){if(!vivaP)return;vivaP.mexe(d);const anda=leva(d);if(!pinta)return;R.shadowMap.needsUpdate=anda;R.render(cena,cam)},
+  // vento em m/s: inclina e balança as plantas
+  vida(d,vento=0,pinta=true){balanco+=d;verde.forEach((g,i)=>{const a=Math.min(.16,vento*.022);g.rotation.z=-a*(.55+.45*Math.sin(balanco*(1.6+vento*.12)+i*2)+.15*Math.sin(balanco*4.3+i))});
+   let anda=false;if(vivaP){vivaP.mexe(d);anda=leva(d)}if(!pinta)return;R.shadowMap.needsUpdate=anda;R.render(cena,cam)},
   // Parte do desenho debaixo do ponto (x, y) da tela, e o lugar dela em metros. Peças finas ganham uma folga de alguns pixels, para o dedo.
   toca(x,y){const miudas=['animal','ventilador','exaustor','cocho','comedouro','gaiola','cerca','lanternim','sol','agua','esterco','rampa'];
    const acha=(a,b)=>{RAIO.setFromCamera(new T.Vector2(a/v.w*2-1,1-b/v.h*2),cam);const h=RAIO.intersectObjects([obra,fixo],true).find(h=>h.object.userData.p&&h.object.visible&&h.object.material.colorWrite&&(!h.object.material.transparent||h.object.userData.p=='sol'));return h&&{p:h.object.userData.p,em:h.point.toArray()}};
