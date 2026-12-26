@@ -45,21 +45,25 @@ export function cria(canvas){
  let principal=null,qual='';
  // cobertura: telhas de barro uma a uma; as outras, chapas onduladas ou trapezoidais
  const casca=(()=>{const g=new T.CylinderGeometry(.115,.098,.425,7,1,true,0,Math.PI);g.rotateY(-Math.PI/2);return g})();
- function telhado(S,W,b,rg,cor){const CORTE=por(S.esp).corte;
-  const mv=W/2+b,inc=Math.atan(.3),comp=mv/Math.cos(inc),z0=CORTE,z1=-FD-.25,L=z0-z1,rnd=sorte(5),c0=new T.Color(cor);
+ // duas águas entre as distâncias u0 e u1 do eixo; rg é a altura em que as duas se encontram
+ function aguas(S,u0,u1,rg,cor){const CORTE=por(S.esp).corte;
+  const tg=S.inc/100,mv=u1-u0,um=(u0+u1)/2,inc=Math.atan(tg),comp=mv/Math.cos(inc),z0=CORTE,z1=-FD-.25,L=z0-z1,rnd=sorte(5),c0=new T.Color(cor);
   for(const s of[-1,1]){
-   const base=box(comp,S.telha==4?.1:.03,L,M(c0.clone().multiplyScalar(S.telha?.92:.7)),s*mv/2,rg-.15*mv+.05,(z0+z1)/2,false);base.rotation.z=-s*inc;
+   const base=box(comp,S.telha==4?.1:.03,L,M(c0.clone().multiplyScalar(S.telha?.92:.7)),s*um,rg-tg*um+.05,(z0+z1)/2,false);base.rotation.z=-s*inc;
    // parte cortada: transparente, com o contorno
-   const fan=poe(new T.PlaneGeometry(comp,.35-z0),new T.MeshBasicMaterial({color:cor,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}),s*mv/2,rg-.15*mv+.05,(.35+z0)/2,false);fan.rotation.set(-Math.PI/2,s*inc,0,'ZYX');fan.rotation.set(-Math.PI/2,0,0);fan.geometry.rotateX(-Math.PI/2);fan.rotation.set(0,0,-s*inc);fan.receiveShadow=false;fan.renderOrder=3;
-   // quem faz a sombra é o telhado do modelo, sem espessura e comprido
-   const q=poe(new T.PlaneGeometry(comp,120).rotateX(-Math.PI/2),CASTOR,s*mv/2,rg-.15*mv,0);q.rotation.z=-s*inc;q.receiveShadow=false}
-  const p=[[-mv,rg-.3*mv,.35],[0,rg,.35],[mv,rg-.3*mv,.35]].map(v=>new T.Vector3(v[0],v[1]+.05,v[2]));for(let i=0;i<2;i++)viga(p[i].toArray(),p[i+1].toArray(),.06,.06,M(cor));for(const s of[-1,1])viga([s*mv,rg-.3*mv+.05,.35],[s*mv,rg-.3*mv+.05,z0],.05,.05,M(cor));
+   const fan=poe(new T.PlaneGeometry(comp,.35-z0),new T.MeshBasicMaterial({color:cor,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}),s*um,rg-tg*um+.05,(.35+z0)/2,false);fan.rotation.set(-Math.PI/2,s*inc,0,'ZYX');fan.rotation.set(-Math.PI/2,0,0);fan.geometry.rotateX(-Math.PI/2);fan.rotation.set(0,0,-s*inc);fan.receiveShadow=false;fan.renderOrder=3;}
+  for(const s of[-1,1]){const a=[s*u0,rg-tg*u0+.05,.35],b=[s*u1,rg-tg*u1+.05,.35];viga(a,b,.06,.06,M(cor));viga(b,[b[0],b[1],z0],.05,.05,M(cor));if(u0)viga(a,[a[0],a[1],z0],.05,.05,M(cor))}
   if(S.telha==0){const pz=.21,py=.36,nz=Math.floor(L/pz),ny=Math.ceil(comp/py),im=new T.InstancedMesh(casca,M('#fff',{side:T.DoubleSide}),nz*ny*2),o=new T.Object3D(),c=new T.Color(),m=new T.Matrix4();let n=0;
-   for(const s of[-1,1])for(let j=0;j<ny;j++)for(let i=0;i<nz;i++){const u=(j+.5)*mv/ny,ey=new T.Vector3(-s*Math.cos(inc),Math.sin(inc),0),ex=new T.Vector3(0,0,-s),ez=new T.Vector3().crossVectors(ex,ey);o.position.set(s*u,rg-.3*u+.09,z0-(i+.5)*pz);o.quaternion.setFromRotationMatrix(m.makeBasis(ex,ey,ez));o.updateMatrix();im.setMatrixAt(n,o.matrix);im.setColorAt(n++,c.copy(c0).offsetHSL((rnd()-.5)*.012,(rnd()-.5)*.06,.05+(rnd()-.5)*.05))}
+   for(const s of[-1,1])for(let j=0;j<ny;j++)for(let i=0;i<nz;i++){const u=u0+(j+.5)*mv/ny,ey=new T.Vector3(-s*Math.cos(inc),Math.sin(inc),0),ex=new T.Vector3(0,0,-s),ez=new T.Vector3().crossVectors(ex,ey);o.position.set(s*u,rg-tg*u+.09,z0-(i+.5)*pz);o.quaternion.setFromRotationMatrix(m.makeBasis(ex,ey,ez));o.updateMatrix();im.setMatrixAt(n,o.matrix);im.setColorAt(n++,c.copy(c0).offsetHSL((rnd()-.5)*.012,(rnd()-.5)*.06,.05+(rnd()-.5)*.05))}
    im.receiveShadow=true;obra.add(im)}
   else{const pe=[.177,.25,.25,.5][S.telha-1],N=Math.round(L/pe),amp=S.telha==1?.03:.035,pt=[];for(let i=0;i<N;i++)for(const[f,a]of S.telha==1?[[0,0],[.25,.7],[.5,1],[.75,.7]]:[[0,0],[.55,0],[.65,1],[.9,1]])pt.push([(i+f)*L/N,a*amp]);pt.push([L,0]);
-   for(const s of[-1,1]){const P=[],I=[];pt.forEach(([z,y],i)=>{P.push(0,y,-z,comp,y,-z);if(i){const a=i*2;I.push(a-2,a-1,a,a-1,a+1,a)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);const n=g.toNonIndexed();n.computeVertexNormals();const o=poe(n,M(cor,{side:T.DoubleSide}),0,rg+(S.telha==4?.105:.07),z0,false);if(s<0)o.scale.x=-1;o.rotation.z=-s*inc}}
-  const cu=poe(new T.CylinderGeometry(.13,.13,L,10,1,false,0,Math.PI).rotateZ(Math.PI/2).rotateY(Math.PI/2),M(cor),0,rg+.09,(z0+z1)/2,false);cu.rotation.set(0,0,0)}
+   for(const s of[-1,1]){const P=[],I=[];pt.forEach(([z,y],i)=>{P.push(0,y,-z,comp,y,-z);if(i){const a=i*2;I.push(a-2,a-1,a,a-1,a+1,a)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);const n=g.toNonIndexed();n.computeVertexNormals();const o=poe(n,M(cor,{side:T.DoubleSide}),s*u0,rg-tg*u0+(S.telha==4?.105:.07),z0,false);if(s<0)o.scale.x=-1;o.rotation.z=-s*inc}}
+  if(!u0){const cu=poe(new T.CylinderGeometry(.13,.13,L,10,1,false,0,Math.PI).rotateZ(Math.PI/2).rotateY(Math.PI/2),M(cor),0,rg+.09,(z0+z1)/2,false);cu.rotation.set(0,0,0)}}
+ // o telhado, com ou sem lanternim. ul: meia abertura na cumeeira; hl: quanto o lanternim sobe
+ function telhado(S,W,b,rg,cor,ul,hl){const mv=W/2+b,tg=S.inc/100,inc=Math.atan(tg);
+  // quem faz a sombra é o telhado do modelo, sem espessura, sem a abertura do lanternim e comprido
+  for(const s of[-1,1]){const q=poe(new T.PlaneGeometry(mv/Math.cos(inc),120).rotateX(-Math.PI/2),CASTOR,s*mv/2,rg-tg*mv/2,0);q.rotation.z=-s*inc;q.receiveShadow=false}
+  aguas(S,ul,mv,rg,cor);if(ul)aguas(S,0,ul+.3,rg+hl,cor)}
  let K='',Kc='',v={};
  const BARRO=M('#a98a62'),CAMA=M('#c39a5c'),ACO=M('#a9b3b0'),CORT=M('#4f7f96'),CORTV=M('#4f7f96',{transparent:true,opacity:.3,depthWrite:false}),MADV=M('#b9824c',{transparent:true,opacity:.4,depthWrite:false}),ESC=M('#7a5431'),VERM=M('#c43d33'),RALO=M('#8f9a94'),FOSSO=M('#33291c'),LODO=M('#7a6340'),AGUA=M('#6fb0c4'),CINZA=M('#c9c6b8'),GRADE=new T.LineBasicMaterial({color:'#5f6f69'}),FRENTE=M('#dfe6df',{transparent:true,opacity:.25,depthWrite:false});
  const PAR={frango:[CORT,CORTV],caprino:[MAD,MADV],ovino:[MAD,MADV]};
@@ -117,7 +121,7 @@ export function cria(canvas){
  function galpao(S,r,cor,az){
   for(const o of obra.children){if(o.isInstancedMesh)o.dispose();if(o.geometry&&o.geometry!=caixa&&o.geometry!=casca)o.geometry.dispose()}
   cena.remove(obra);obra=new T.Group();cena.add(obra);
-  const W=S.larg,b=S.bei,H=S.pd,rg=H+.15*W,Bx=v.Bx,m=r.m,lado=Math.sign(az);const k_=S.esp,p=por(k_),g0=-p.sobe,CORTE=p.corte;
+  const W=S.larg,b=S.bei,H=S.pd,tg=S.inc/100,rg=H+tg*W/2,ul=S.tunel?0:S.lan/2,hl=ul?Math.max(.4,.05*W):0,Bx=v.Bx,m=r.m,lado=Math.sign(az);const k_=S.esp,p=por(k_),g0=-p.sobe,CORTE=p.corte;
   // terreno em corte
   const zc=(1-FD-1)/2,Lz=FD+2;for(const[h,y,q]of[[.4,-.32,GRAMA],[.45,-.745,TERRA[0]],[.45,-1.195,TERRA[1]]])box(Bx,h,Lz,q==GRAMA&&k_=='corte'?BARRO:q,0,y+g0,zc,false);
   const rnd=sorte(11),im=new T.InstancedMesh(new T.ConeGeometry(.024,.2,3).translate(0,.09,0),TUFO,420),o=new T.Object3D(),c=new T.Color();let n=0;
@@ -127,13 +131,14 @@ export function cria(canvas){
   const AC=k_=='frango'?ACO:MAD;
   // estrutura
   for(let i=0;i<4;i++){const z=-i*FD/3;for(const s of[-1,1]){box(.16,H,.16,AC,s*W/2,H/2,z);if(m<.05)box(.3,.3,.3,ALV,s*W/2,.15,z)}
-   viga([-W/2-.1,H,z],[W/2+.1,H,z],.09,.14,AC);viga([0,H,z],[0,rg-.08,z],.09,.12,AC);for(const s of[-1,1]){viga([0,H+.05,z],[s*W*.25,rg-.3*W*.25-.08,z],.08,.1,AC);viga([s*(W/2+b-.05),rg-.3*(W/2+b-.05)-.05,z],[0,rg-.05,z],.12,.1,AC)}}
+   viga([-W/2-.1,H,z],[W/2+.1,H,z],.09,.14,AC);viga([0,H,z],[0,rg-.08,z],.09,.12,AC);for(const s of[-1,1]){viga([0,H+.05,z],[s*W*.25,rg-tg*W*.25-.08,z],.08,.1,AC);viga([s*(W/2+b-.05),rg-tg*(W/2+b-.05)-.05,z],[0,rg-.05,z],.12,.1,AC)}}
+  if(ul)for(let i=0;i<4;i++)for(const s of[-1,1])viga([s*ul,rg-tg*ul-.05,-i*FD/3],[s*ul,rg+hl-tg*ul+.03,-i*FD/3],.08,.08,AC);
   // terças só onde há telha
-  for(const s of[-1,1])for(let i=1,k=Math.max(3,Math.round((W/2+b)/1.4));i<=k;i++){const u=i/k*(W/2+b-.08);box(.07,.06,CORTE+FD+.2,AC,s*u,rg-.3*u-.0,(CORTE-FD-.2)/2,false)}
+  for(const s of[-1,1])for(let i=1,k=Math.max(3,Math.round((W/2+b)/1.4));i<=k;i++){const u=ul+i/k*(W/2+b-.08-ul);box(.07,.06,CORTE+FD+.2,AC,s*u,rg-tg*u,(CORTE-FD-.2)/2,false)}
   // paredes laterais; a que fica na frente da vista vira transparente quando esconde o interior
   if(m>.05)for(const s of[-1,1]){const alta=s==lado&&m>1.25;box(.14,m,FD,alta?(PAR[k_]||[,VIDRO])[1]:(PAR[k_]||[ALV])[0],s*W/2,m/2,-FD/2,false).renderOrder=alta?4:0;const q=poe(new T.PlaneGeometry(120,m),CASTOR,s*W/2,m/2,0);q.rotation.y=Math.PI/2;q.receiveShadow=false}
   DENTRO[k_]({S,W,b,H,Bx,m,lado,l:lugar(S,r),hc:p.hc,sorte:sorte(23)});
-  telhado(S,W,b,rg,cor);
+  telhado(S,W,b,rg,cor,ul,hl);
   if(S.fan>0&&!S.tunel)for(const s of[-1,1]){const g=new T.Group();g.position.set(s*W*.25,H-.62,-FD/3);obra.add(g);poe(new T.TorusGeometry(.42,.035,8,28),METAL,0,0,0,false,g);poe(new T.CylinderGeometry(.09,.09,.2,14).rotateX(Math.PI/2),ESCURO,0,0,0,false,g);for(let i=0;i<5;i++){const p=box(.15,.33,.02,METAL,Math.sin(i*1.2566)*.22,Math.cos(i*1.2566)*.22,0,false,g);p.rotation.set(0,.5,-i*1.2566,'ZYX')}box(.04,.3,.04,METAL,0,.52,0,false,g)}}
  // arco do sol do dia, o anel do horizonte e a bolinha de cada hora
  function arco(pts,horas){
@@ -153,10 +158,10 @@ export function cria(canvas){
    const rv=[Math.cos(az),0,-Math.sin(az)],uv=[-Math.sin(az)*s,c,-Math.cos(az)*s],D=[Math.sin(az)*c,s,Math.cos(az)*c];
    return v={Bx,zc,Rs,e,w,h,az,t,D,dv,k,uv,p,lu,proj:(x,y,z)=>{const p=[x-t[0],y-t[1],z-t[2]];return[w/2+eixo(p,rv)*e,h/2+dv-eixo(p,uv)*e]}}},
   // um ponto do céu está escondido atrás do galpão?
-  escondido(p,S){const X=S.larg/2+S.bei,Hh=S.pd+.12*S.larg,lo=[-X,-v.p.sobe,-FD],hi=[X,Hh,0];let a=0,b=99;for(let i=0;i<3;i++){const u=(lo[i]-p[i])/v.D[i],q=(hi[i]-p[i])/v.D[i];a=Math.max(a,Math.min(u,q));b=Math.min(b,Math.max(u,q))}return a<b},
+  escondido(p,S){const X=S.larg/2+S.bei,Hh=S.pd+(S.inc/200-.03)*S.larg+(S.lan&&!S.tunel?Math.max(.4,.05*S.larg):0),lo=[-X,-v.p.sobe,-FD],hi=[X,Hh,0];let a=0,b=99;for(let i=0;i<3;i++){const u=(lo[i]-p[i])/v.D[i],q=(hi[i]-p[i])/v.D[i];a=Math.max(a,Math.min(u,q));b=Math.min(b,Math.max(u,q))}return a<b},
   quadro({S,r,cor,up,enc,arcoK,arcoP,horas,noite,semFaixa}){
    const{w,h,e,az,t,D,dv}=v,d=Math.min(2,window.devicePixelRatio||1);if(R.getPixelRatio()!=d)R.setPixelRatio(d);const z=R.getSize(new T.Vector2());if(z.x!=w||z.y!=h)R.setSize(w,h,false);
-   const k=[S.esp,S.larg,S.bei,S.pd,S.ab,S.telha,S.fan>0,Math.sign(az),S.esp=='postura'||S.esp=='equino'?v.lu.x:['frango','suino','ovino','caprino'].includes(S.esp)?Math.round(v.lu.x*2):0].join();if(k!=K){K=k;galpao(S,r,cor,az)}
+   const k=[S.esp,S.larg,S.bei,S.pd,S.ab,S.telha,S.inc,S.lan,S.fan>0,Math.sign(az),S.esp=='postura'||S.esp=='equino'?v.lu.x:['frango','suino','ovino','caprino'].includes(S.esp)?Math.round(v.lu.x*2):0].join();if(k!=K){K=k;galpao(S,r,cor,az)}
    if(arcoK+v.Rs+v.p.sobe!=Kc){Kc=arcoK+v.Rs+v.p.sobe;arco(arcoP(),horas())}
    if(qual!=S.esp){if(principal)fixo.remove(principal);principal=bicho(qual=S.esp,v.p.h);fixo.add(principal)}principal.position.set(v.lu.x,v.lu.y+(v.lu.y?0:.05),v.lu.z);principal.rotation.y=v.lu.lado<0?Math.PI:0;
    const P=r.z.P,U=r.z.U,Lg=v.longe,on=U>.02;

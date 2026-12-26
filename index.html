@@ -40,7 +40,7 @@ header{background:var(--marca);color:#fff;padding-block:18px;text-align:center;t
 #res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:10px}
 /* o texto tem largura fixa para o número não andar quando a frase muda */
 .ind{display:grid;grid-template-columns:auto minmax(0,280px);justify-content:center;align-content:center;column-gap:16px;padding-inline:12px;line-height:1.15}.ind+.ind{border-left:1px solid var(--line)}
-.ind>b{grid-row:1/3;align-self:center;min-width:1.85em;text-align:right;font-size:clamp(34px,5.8vw,64px);line-height:1}.ind p{align-self:end;font-size:20px}.ind span{font-weight:700;color:var(--soft)}.ind small{font-size:14px;font-weight:500;color:var(--soft)}
+.ind>b{grid-row:1/4;align-self:center;min-width:1.85em;text-align:right;font-size:clamp(34px,5.8vw,64px);line-height:1}.ind p{align-self:end;font-size:20px}.ind span{font-weight:700;color:var(--soft)}.ind small{font-size:14px;font-weight:500;color:var(--soft)}#dif{color:var(--ink);font-size:15px;margin:2px 0}#dif[hidden]{display:none!important}
 @media(max-width:575px){#res{grid-template-columns:repeat(4,max-content);justify-content:center;gap:4px 8px}.ind{display:contents}.ind>b{grid-row:1;min-width:0;font-size:34px}.ind+.ind>b{margin-left:10px}.ind p{grid-row:1;align-self:center;font-size:14px;min-width:72px}.ind p b,.ind p span{display:block;white-space:nowrap}
 .ind small{grid-column:1/-1;font-size:13px;text-align:center;text-wrap:balance;contain:inline-size;margin-inline:-6px}#diz{display:grid;align-content:center;min-height:2.3em}}
 #nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
@@ -58,7 +58,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 .r input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--guia);cursor:pointer}
 .r select{grid-column:1/-1;width:100%;margin-top:2px}
 .r.tempo{grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px}.r.tempo label{grid-column:1/3}.r.tempo button{min-width:122px;margin-top:4px}.r.tempo input[type=range]{grid-column:2/-1;margin-top:4px}
-.busca{grid-template-columns:minmax(0,1fr) auto!important;gap:4px 8px}.busca label{grid-column:1/-1}.busca input{font:600 16px var(--letra);width:100%;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px}.nota a{color:var(--guia)}.nota+.nota,#o-clima{margin-top:8px}#denovo{margin-top:8px}#achados{display:grid;gap:6px;margin-top:8px}#achados[hidden]{display:none}#achados button{text-align:left;font-weight:500;padding:8px 12px;border-color:var(--line)}#l-ceu[hidden]{display:none}.nota{font-size:14px;line-height:1.35;color:var(--soft)}.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--guia)}
+.busca{grid-template-columns:minmax(0,1fr) auto!important;gap:4px 8px}.busca label{grid-column:1/-1}.busca input{font:600 16px var(--letra);width:100%;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px}.nota a{color:var(--guia)}.nota+.nota,.bt+.nota,#o-clima{margin-top:8px}#denovo{margin-top:8px}#achados{display:grid;gap:6px;margin-top:8px}#achados[hidden]{display:none}#achados button{text-align:left;font-weight:500;padding:8px 12px;border-color:var(--line)}#l-ceu[hidden]{display:none}.nota{font-size:14px;line-height:1.35;color:var(--soft)}.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--guia)}
 @media(max-width:820px){#lab{grid-template-columns:minmax(0,1fr);padding-inline:16px}#stage{margin-inline:-16px;padding-inline:0;border-bottom:1px solid var(--line)}#res{padding-inline:16px}#nums{position:static;margin:0;padding:16px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <header class="band"><img src="img/neap-sem-texto-fundo-escuro.svg" alt="NEAP" width="470" height="262"><div><h1>Laboratório Online de Construções Rurais e Ambiência</h1><p>Projete o galpão, mova o sol e veja o que o animal sente.</p><p class="autor longo">Prof. Dr. Brendo Júnior Pereira Farias · NEAP - Núcleo de Estudos em Ambiência e Pecuária de Precisão · Universidade Federal de Goiás (UFG)</p><p class="autor curto">Prof. Dr. Brendo Farias · NEAP · UFG</p></div></header>
@@ -71,7 +71,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
     <svg width="1" height="1" aria-hidden="true"><path id="haste"/><path id="haste2"/><path d="M-17-5l-5 5 5 5M17-5l5 5-5 5"/><circle r="9"/><circle cx="-3" cy="-3.2" r="2.3"/></svg>
     <div id="lido"><b></b><span></span></div>
    </div></div>
-  <div id="res" aria-live="polite"><div class="ind"><b id="itgu"></b><p><b>ITGU</b> <span id="classe"></span></p><small id="diz"></small></div><div class="ind"><b id="itu"></b><p><b>ITU</b> <span>Sem radiação</span></p><small id="dizu"></small></div></div>
+  <div id="res" aria-live="polite"><div class="ind"><b id="itgu"></b><p><b>ITGU</b> <span id="classe"></span></p><small id="dif" hidden></small><small id="diz"></small></div><div class="ind"><b id="itu"></b><p><b>ITU</b> <span>Sem radiação</span></p><small id="dizu"></small></div></div>
  </div>
  <div id="ctl">
   <fieldset id="esp"><legend>Animal e instalação</legend><div></div><p class="nota" id="n-inst"></p><p class="nota" id="n-3d" hidden>No desenho, a parte da frente do telhado fica transparente para mostrar o interior. A sombra é a do galpão inteiro.</p></fieldset>
@@ -87,12 +87,18 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
    <p class="nota">Dados de clima: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p>
   </fieldset>
   <fieldset><legend>Galpão</legend>
+   <div class="bt"><button type="button" class="guarda">Guardar para comparar</button><button type="button" class="apaga" hidden>Apagar guardado</button></div>
+   <p class="nota" id="n-guarda"></p>
    <div class="r"><label for="ori">Eixo da cumeeira</label><output id="o-ori"></output><input type="range" id="ori" min="0" max="180" step="15"></div>
    <div class="r"><label for="pd">Pé-direito</label><output id="o-pd"></output><input type="range" id="pd" min="2.5" max="6" step="0.25"></div>
    <div class="r"><label for="larg">Largura</label><output id="o-larg"></output><input type="range" id="larg" min="8" max="20" step="1"></div>
    <div class="r"><label for="bei">Beiral</label><output id="o-bei"></output><input type="range" id="bei" min="0" max="2.5" step="0.25"></div>
    <div class="r"><label for="ab">Abertura lateral</label><output id="o-ab"></output><input type="range" id="ab" min="10" max="100" step="5"></div>
    <div class="r"><label for="telha">Cobertura</label><select id="telha"></select></div>
+   <div id="l-telhado"><div class="r"><label for="inc">Inclinação do telhado</label><output id="o-inc"></output><input type="range" id="inc" min="10" max="60" step="5" aria-describedby="n-inc"></div>
+   <p class="nota" id="n-inc"></p>
+   <div class="r"><label for="lan">Lanternim, abertura na cumeeira</label><output id="o-lan"></output><input type="range" id="lan" min="0" max="2" step="0.1" aria-describedby="n-lan"></div>
+   <p class="nota" id="n-lan"></p></div>
   </fieldset>
   <fieldset><legend>Clima e climatização</legend>
    <label class="ck"><input type="checkbox" id="auto">Usar o clima da cidade nesta data</label>
@@ -118,7 +124,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 </style>
 <section class="band" id="dia">
  <div class="top"><div><h2 id="t-dia"></h2><p style="margin-top:6px">ITGU a cada meia hora. Toque no gráfico para mudar a hora.</p></div>
- <div class="bt"><button class="main" id="guardar">Guardar para comparar</button><button id="limpar" hidden>Apagar guardado</button></div></div>
+ <div class="bt"><button class="main guarda">Guardar para comparar</button><button class="apaga" hidden>Apagar guardado</button></div></div>
  <svg id="graf" role="img" aria-label="ITGU ao longo de 24 horas"></svg>
  <p id="cmp" aria-live="polite"></p>
 </section>
@@ -145,6 +151,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 <ul><li>Tg sai do balanço entre radiação e convecção em um globo de 15 cm, a 1,2 m do piso nas instalações das vacas.</li>
 <li>A telha é resolvida em regime permanente, com absortância, emissividade e resistência térmica típicas.</li>
 <li>O bulbo úmido segue Stull (2011).</li>
+<li>Lanternim: vazão de efeito chaminé, com coeficiente de descarga 0,62, somada à do vento pela raiz da soma dos quadrados. Abertura recomendada em Abreu e Abreu (2000), Embrapa Suínos e Aves, Documentos 63.</li>
 <li>Com o clima montado à mão, a temperatura varia em curva entre a mínima (6h) e a máxima (15h), e a radiação de céu limpo segue Haurwitz (1945).</li></ul></div>
 <div><h3>Faixas de ITGU, só para vacas leiteiras</h3>
 <ul><li>Abaixo de 74: conforto</li><li>74 a 79: alerta</li><li>79 a 84: perigo</li><li>Acima de 84: emergência</li></ul>
@@ -153,10 +160,12 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 <p style="margin-top:8px">O ITU aparece sem faixas, porque os limites para vacas leiteiras mudam conforme o autor.</p></div>
 <div><h3>Limites</h3>
 <ul><li>É um modelo simplificado para comparar soluções em aula. Não substitui medição, CFD nem projeto.</li>
-<li>Não considera inércia térmica, lanternim, sol pelos oitões nem vizinhança.</li>
+<li>Não considera inércia térmica, sol pelos oitões nem vizinhança.</li>
 <li>O ar e o vento são iguais em todo o galpão. De um ponto para outro, o globo muda só pela radiação. As partículas de ar mostram a velocidade, não o caminho nem a direção do vento.</li>
 <li>O desenho mostra uma fatia de um galpão comprido, em 3D isométrico. O piso com sol e os números são calculados na largura do galpão, e a sombra das pontas não entra na conta.</li>
-<li>A inclinação do telhado é fixa em 30%. A nebulização fecha metade da diferença até o bulbo úmido.</li>
+<li>A inclinação muda a altura da cumeeira e a ponta do beiral, com efeito na sombra e no lanternim. O calor que cada telha absorve não muda com ela.</li>
+<li>O lanternim renova o ar quente pelo efeito chaminé. A sucção do vento na cumeeira, o sol e a chuva que entram por ele não são calculados. Com vento, o ganho é pequeno; aparece mais com pouco vento e laterais fechadas.</li>
+<li>A nebulização fecha metade da diferença até o bulbo úmido.</li>
 <li>No aviário de pressão negativa, a velocidade do ar é a dos exaustores e os números valem para o meio do comprimento. O calor das aves (150 W/m² de piso) e a resistência do forro (0,2 m² K/W) são estimativas provisórias, ainda não confirmadas. Os números desta instalação podem mudar.</li>
 <li>Nas outras instalações, o calor dos animais é o mesmo do galpão das vacas. Gaiolas, baias e piso ripado aparecem no desenho, mas não entram no cálculo.</li>
 <li>O globo negro fica na altura do animal: 0,30 m no aviário de corte, 0,60 m nos apriscos e no galpão de suínos e 1,20 m nas demais instalações.</li>
@@ -203,7 +212,7 @@ function sol(s,h){
  const q=(s.ori+90)*rad;return{U,E,N,P:E*Math.sin(q)+N*Math.cos(q)};
 }
 function modelo(s,h){
- const z=sol(s,h),W=s.larg,m=(1-s.ab/100)*s.pd,he=s.pd-.3*s.bei,dia=z.U>.02,c=CEU[s.ceu],A=s.auto&&s.api?tempo(s,h):null,vv=A?A.v:s.vv;
+ const z=sol(s,h),W=s.larg,m=(1-s.ab/100)*s.pd,inc=(s.inc??30)/100,he=s.pd-inc*s.bei,dia=z.U>.02,c=CEU[s.ceu],A=s.auto&&s.api?tempo(s,h):null,vv=A?A.v:s.vv;
  let Te=A?A.t:h>=6&&h<15?s.tmin+(s.tmax-s.tmin)*(1-Math.cos(Math.PI*(h-6)/9))/2:s.tmin+(s.tmax-s.tmin)*(1+Math.cos(Math.PI*((h-15+24)%24)/15))/2;
  let ea=A?es(Te)*Math.min(100,A.ur)/100:Math.min(es(s.tmax)*s.ur/100,es(Te));
  const claro=dia?1098*z.U*Math.exp(-.057/z.U):0,ghi=dia?(A?A.g:claro*c.g):0,dif=A?Math.min(ghi,A.d):ghi*c.d,nub=A?(z.U>.1?Math.max(0,Math.min(2,(1-ghi/claro)/.325)):0):s.ceu,// rente ao horizonte a divisão por U estoura: com dados da API, o feixe não passa do de céu limpo (Meinel e Meinel, 1976)
@@ -214,8 +223,15 @@ function modelo(s,h){
  const T=telhaDe(s),ho=10.7+3.8*vv,hr=6*T.e,hi=3+hr,g=1/(T.r+1/hi),dTo=T.a*ghi/(ho+g),dTi=dTo*g/hi;
  // ar interno: calor convectivo da telha e dos animais diluído na ventilação
  // no túnel, o ar esquenta ao longo do comprimento: o valor é o do meio do aviário
- let Ti=Te+Math.min(6,s.tunel?(3*dTi+qa)*s.tunel/2/(1200*vn*s.pd):(3*dTi+qa)*W/(1200*vn*Math.max(.3,he-m)));
- if(s.neb&&h>=6&&h<=18){const u=100*Math.min(1,ea/es(Ti)),t2=Ti-.5*Math.max(0,Ti-tbu(Ti,u));ea=Math.min(es(t2),ea+.0615*(Ti-t2));Ti=t2}
+ // Lanternim: o ar quente sai pela cumeeira (efeito chaminé), q = 0,62 A √(2 g ΔH ΔT/T), com A das entradas laterais e da saída em série.
+ // Soma-se à vazão do vento pela raiz da soma dos quadrados. Se a nebulização deixa o ar mais frio que o de fora, o efeito para.
+ const ab=Math.max(.3,he-m),qv=vn*ab,Q=(3*dTi+qa)*W,ea0=ea;let Ti,ql=0;
+ for(const l of s.lan&&!s.tunel?[s.lan,0]:[0]){
+  let d=s.tunel?(3*dTi+qa)*s.tunel/2/(1200*vn*s.pd):Q/(1200*qv);ea=ea0;ql=0;
+  if(l){const A=.62/Math.sqrt(1/(2*ab)**2+1/l**2),c=A*A*19.62*(s.pd+inc*W/2-(he+m)/2)/(Te+273.15);let a=0,b=d;for(let i=0;i<40;i++){d=(a+b)/2;1200*d*Math.sqrt(qv*qv+c*d)<Q?a=d:b=d}ql=Math.sqrt(c*d)}
+  Ti=Te+Math.min(6,d);
+  if(s.neb&&h>=6&&h<=18){const u=100*Math.min(1,ea/es(Ti)),t2=Ti-.5*Math.max(0,Ti-tbu(Ti,u));ea=Math.min(es(t2),ea+.0615*(Ti-t2));Ti=t2}
+  if(Ti>Te)break}
  const Tt=Te+dTi,k=dia?Math.abs(z.P)/z.U:0,sg=z.P>=0?1:-1;
  // faixa de piso ensolarada, medida no lado do sol
  let x0=W/2+s.bei-he*k,x1=W/2-m*k;const lit=dia&&dni>0?Math.max(0,Math.min(W/2,x1)-Math.max(-W/2,x0)):0;
@@ -227,7 +243,7 @@ function modelo(s,h){
  const ctr=lw+sw,hc=6.3*Math.pow(v,.6)/Math.pow(.15,.4);
  let a=Ti-20,b=Ti+60;for(let i=0;i<40;i++){const t=(a+b)/2;.95*(ctr-K(t))-hc*(t-Ti)>0?a=t:b=t}
  const Tg=(a+b)/2,ur=100*Math.min(1,ea/es(Ti)),dp=tpo(ea);
- return{z,dia,Te,Ti,ur,Tg,Tt,ctr,v,lit,litp:100*lit/W,aoSol,itgu:Tg+.36*dp+41.5,x,x0,x1,k,sg,m,he,ghi,dni,dif,nub};
+ return{z,dia,Te,Ti,ur,Tg,Tt,ctr,v,lit,litp:100*lit/W,aoSol,itgu:Tg+.36*dp+41.5,x,x0,x1,k,sg,m,he,ghi,dni,dif,nub,ql};
 }
 // ITU na vaca: a mesma expressão do ITGU, com a temperatura do ar do galpão no lugar da temperatura de globo.
 // Recebe o resultado de modelo(s,h).
@@ -410,7 +426,7 @@ const br=d=>d.split('-').reverse().join('/'),faixa=(v,a,b)=>Math.max(a,Math.min(
 // Põe no cenário o dia c e leva os extremos aos controles do clima, que servem de ponto de partida para o ajuste à mão.
 const poeDia=(s,c)=>{const med=c.v.reduce((a,b)=>a+b)/24*.748;Object.assign(s,{cidade:c.cidade,uf:c.uf,lat:c.lat,lon:c.lon,data:c.data,n:diaAno(c.data),api:c,
  tmin:faixa(Math.round(Math.min(...c.t)),0,30),tmax:faixa(Math.round(Math.max(...c.t)),10,45),ur:faixa(Math.round(c.ur[c.t.indexOf(Math.max(...c.t))]),5,100),vv:faixa(Math.round(med*2)/2,.5,8)});return s};
-const INI=poeDia({esp:'leite',auto:true,hora:15,ceu:0,ori:90,pd:3.5,larg:12,bei:1,ab:80,telha:1,fan:0,neb:false,pos:0},GUARDADOS[0]);
+const INI=poeDia({esp:'leite',auto:true,hora:15,ceu:0,ori:90,pd:3.5,larg:12,bei:1,ab:80,telha:1,inc:30,lan:0,fan:0,neb:false,pos:0},GUARDADOS[0]);
 let S={...INI},G=null;
 // O que aparece no desenho, ligado e desligado pelos botões
 const V={globo:false,setas:true,ar:true};
@@ -445,7 +461,7 @@ function vista(){
 // Devolve o trecho de trás, o trecho que passa na frente do galpão e as caixas dos rótulos.
 let arcoK='',arcoV=['','',[]];
 function arco(PX,w,h,cor,teto){
- const k=[S.esp,S.n,S.lat,S.ori,S.larg,S.pd,S.bei,w,h,cor].join();if(k==arcoK)return arcoV;arcoK=k;
+ const k=[S.esp,S.n,S.lat,S.ori,S.larg,S.pd,S.bei,S.inc,S.lan,w,h,cor].join();if(k==arcoK)return arcoV;arcoK=k;
  const em=t=>PX(sol(S,t)),alto=t=>sol(S,t).U>.02,o=['',''];
  // 0: atrás de tudo; 1: na frente do galpão; -1: escondido por ele
  const lado=t=>{const[x,y]=em(t);return y<teto(x)?0:longe(sol(S,t))<0?1:-1};
@@ -464,12 +480,14 @@ function arco(PX,w,h,cor,teto){
   const p=pos(t,f);caixas.push(caixa(p,s));o[1]+=`<text class="hora" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="${p.a}" fill="${cor}" stroke="${cor=='#fff'?'#121a38':'#fff'}">${s}</text>`}
  return arcoV=[...o,caixas];
 }
+// Medidas do telhado: inclinação, altura da cumeeira, meia abertura do lanternim, altura do telhado nela e quanto o lanternim sobe (Embrapa: 5% da largura, no mínimo 40 cm).
+const telhadoDe=s=>{const inc=(s.inc??30)/100,ul=s.tunel?0:(s.lan||0)/2,rg=s.pd+inc*s.larg/2;return{inc,rg,ul,yl:rg-inc*ul,hl:ul?Math.max(.4,.05*s.larg):0}};
 function cena(r){
  if(HOJE3()){cena3(r);return}
  const el=$('cena'),lw=el.clientWidth;if(!lw)return;
  // em desenho grande, textos, sol e setas crescem junto: zm é quantos pixels vale cada unidade do desenho
  const zm=Math.max(1,Math.sqrt(lw/760)),w=lw/zm,h=el.clientHeight/zm,vb=`0 0 ${w} ${h}`;if(el.getAttribute('viewBox')!=vb)for(const s of[el,$('frente')])s.setAttribute('viewBox',vb);
- const gr=Math.max(34,h*.15,h/2-.247*w),yg=h-gr,eleva=INSTALACOES.ELEVA[S.esp]||0,sc=Math.min(w/27,(yg-26)/(12+eleva)),y0=yg-eleva*sc,cx=w/2,X=m=>cx+m*sc,Y=m=>y0-m*sc,W=S.larg,b=S.bei,H=S.pd,rg=H+.3*W/2,T=TELHAS[S.telha];
+ const gr=Math.max(34,h*.15,h/2-.247*w),yg=h-gr,eleva=INSTALACOES.ELEVA[S.esp]||0,sc=Math.min(w/27,(yg-26)/(12+eleva)),y0=yg-eleva*sc,cx=w/2,X=m=>cx+m*sc,Y=m=>y0-m*sc,W=S.larg,b=S.bei,H=S.pd,{inc,rg,ul,yl,hl}=telhadoDe(S),T=TELHAS[S.telha];
  geo={w,cx,sc,y0,vaca:r.x,W,H,v:r.v,u:zm,zg:S.zg||1.2,tunel:!!S.tunel};poeGlobo();poeAr();
  const nb=Math.min(1,r.nub),up=Math.max(0,Math.min(1,(r.z.U+.12)/.5)),enc=r.nub*.32;
  const top=mix([18,26,56],[58+60*nb,150,210-40*nb],up),bot=mix([52,46,84],[190,226,242],up);
@@ -477,7 +495,7 @@ function cena(r){
  const yh=yg-1.2*sc,va=vista(),R=Math.min(w/2,yh)-26,PX=z=>[cx+R*(z.P+va*longe(z)),yh-R*z.U],[sx,sy]=PX(r.z);
  // fundo do galpão: quanto o comprimento desenhado desloca o corte
  const folga=w/2-10-(W/2+b)*sc,dq=va?Math.min(1,Math.max(0,folga)/Math.abs(va*FUNDO*sc)):1,dx=va*FUNDO*sc*dq,dy=VB*FUNDO*sc*dq,lf=va<0?-1:1;
- const teto=x=>{const f=(x0,h)=>Math.abs(x-x0)<(W/2+b)*sc+8?h+.3*Math.abs(x-x0):yg,u=dx?(x-cx)/dx:-1;return Math.min(f(cx,Y(rg)),f(cx+dx,Y(rg)-dy),u>0&&u<1?Y(rg)-dy*u:yg)};
+ const teto=x=>{const f=(x0,h)=>Math.abs(x-x0)<(W/2+b)*sc+8?h+inc*Math.abs(x-x0):yg,u=dx?(x-cx)/dx:-1;return Math.min(f(cx,Y(rg+hl)),f(cx+dx,Y(rg+hl)-dy),u>0&&u<1?Y(rg+hl)-dy*u:yg)};
  const bi=BICHOS[S.esp],I=INSTALACOES[S.esp]({X,Y,sc,w,h,cx,W,H,S,r,y0,yg,dx,dy,lf,cor:(a,b)=>mix(a,b,up)}),xa=I.x??r.x,ya=I.y||0,vira=I.lado||1,mur=I.mureta||'#ddd8c6';
  geo.y0=y0;geo.zg=S.zg||1.2;geo.vaca=xa;
  const par=(x1,y1,x2,y2)=>`M${x1} ${y1}L${x2} ${y2}l${dx} ${-dy}L${x1+dx} ${y1-dy}z`;
@@ -493,10 +511,11 @@ function cena(r){
  const xl=X(lf*W/2),xe=X(lf*(W/2+b)),xo=X(-lf*(W/2+b));
  o+=`<path d="${par(X(-W/2),y0,X(W/2),y0)}" fill="#1d3a28" opacity=".75"/>`;
  if(r.lit>0){const a=Math.max(-W/2,r.x0),c=Math.min(W/2,r.x1),l=r.sg>0?a:-c;o+=`<path d="${par(X(l),y0,X(l+c-a),y0)}" fill="#ffc421" opacity="${.75-enc*.6}"/>`}
- o+=`<path d="${par(xo,Y(r.he),cx,Y(rg))}" fill="${T.c}" stroke="#16301f" stroke-linejoin="round"/>`;
+ o+=`<path d="${par(xo,Y(r.he),X(-lf*ul),Y(yl))}" fill="${T.c}" stroke="#16301f" stroke-linejoin="round"/>`;
  if(dx){if(r.m>0)o+=`<path d="${par(xl,y0,xl,Y(r.m))}" fill="${mur}" stroke="#40574a" stroke-linejoin="round"/>`;
   for(const q of[.5,1])o+=`<path d="M${xl+dx*q} ${y0-dy*q}V${Y(H)-dy*q}" stroke="#40574a" stroke-width="4"/>`}
- o+=`<path d="${par(cx,Y(rg),xe,Y(r.he))}" fill="${T.c}" stroke="#16301f" stroke-linejoin="round"/>`;
+ o+=`<path d="${par(X(lf*ul),Y(yl),xe,Y(r.he))}" fill="${T.c}" stroke="#16301f" stroke-linejoin="round"/>`;
+ const xb=ul+.3,yb=rg+hl-inc*xb;if(ul)for(const q of[-lf,lf])o+=`<path d="${par(X(q*xb),Y(yb),cx,Y(rg+hl))}" fill="${T.c}" stroke="#16301f" stroke-linejoin="round"/>`;
  // interior sombreado
  o+=`<g clip-path="url(#in)"><rect x="${X(-W/2)}" y="0" width="${W*sc}" height="${y0}" fill="#0c2a1b" opacity=".34"/>`;
  if(r.lit>0){const q=r.sg,xw=W/2;o+=`<path d="M${X(q*(xw+b))} ${Y(r.he)}L${X(q*r.x0)} ${y0}L${X(q*r.x1)} ${y0}L${X(q*xw)} ${Y(r.m)}z" fill="#ffd95a" opacity="${.62-enc*.6}"/>`}
@@ -505,8 +524,9 @@ function cena(r){
  if(r.lit>0){const a=Math.max(-W/2,r.x0),c=Math.min(W/2,r.x1),l=r.sg>0?a:-c;o+=`<rect x="${X(l)}" y="${y0}" width="${(c-a)*sc}" height="5" fill="#ffc421"/>`}
  o+=I.tras||'';
  // muretas, pilares, cobertura
+ const dt=`M${X(-W/2-b)} ${Y(r.he)}L${X(-ul)} ${Y(yl)}${ul?'M':'L'}${X(ul)} ${Y(yl)}L${X(W/2+b)} ${Y(r.he)}`+(ul?`M${X(-xb)} ${Y(yb)}L${cx} ${Y(rg+hl)}L${X(xb)} ${Y(yb)}`:'');
  for(const q of[-1,1]){o+=`<rect x="${X(q*W/2)-3}" y="${Y(H)}" width="6" height="${H*sc}" fill="#40574a"/>`;if(r.m>0)o+=`<rect x="${X(q*W/2)-5}" y="${Y(r.m)}" width="10" height="${r.m*sc}" fill="${I.mureta||'#efe9da'}" stroke="#40574a"/>`}
- o+=`<path d="M${X(-W/2-b)} ${Y(r.he)}L${cx} ${Y(rg)}L${X(W/2+b)} ${Y(r.he)}" fill="none" stroke="#16301f" stroke-width="${S.telha==4?12:8}" stroke-linejoin="round"/><path d="M${X(-W/2-b)} ${Y(r.he)}L${cx} ${Y(rg)}L${X(W/2+b)} ${Y(r.he)}" fill="none" stroke="${T.c}" stroke-width="${S.telha==4?8:5}" stroke-linejoin="round"/><path d="M${X(-W/2)} ${Y(H)}H${X(W/2)}" stroke="#40574a" stroke-width="2"/>`;
+ o+=`${ul?`<path d="M${X(-ul)} ${Y(yl)}V${Y(yl+hl)}M${X(ul)} ${Y(yl)}V${Y(yl+hl)}" stroke="#40574a" stroke-width="3"/>`:''}<path d="${dt}" fill="none" stroke="#16301f" stroke-width="${S.telha==4?12:8}" stroke-linejoin="round"/><path d="${dt}" fill="none" stroke="${T.c}" stroke-width="${S.telha==4?8:5}" stroke-linejoin="round"/><path d="M${X(-W/2)} ${Y(H)}H${X(W/2)}" stroke="#40574a" stroke-width="2"/>`;
  if(S.fan>0&&!S.tunel){const fy=Y(H-.55);for(const q of[-.25,.25]){const fx=X(q*W);o+=`<path d="M${fx} ${Y(H)}V${fy}" stroke="#16301f" stroke-width="2"/><ellipse cx="${fx}" cy="${fy}" rx="${.7*sc}" ry="3.5" fill="#dfe8ec" stroke="#16301f"/>`}}
  if(S.neb&&!S.tunel&&S.hora>=6&&S.hora<=18){for(let i=0;i<46;i++){const a=(i*.618)%1,c=(i*.377)%1;o+=`<circle cx="${X((a-.5)*W*.94)}" cy="${Y(H*.95-c*H*.5)}" r="1.6" fill="#e6f7ff"/>`}}
  o+=ar[1];if(naFrente)o+=disco;
@@ -522,7 +542,7 @@ function cena(r){
  // no celular cabe só o nome
  const rot=(x,y,s,v,a)=>{o+=am?`<text class="rot" text-anchor="${a}"><tspan x="${x}" y="${y-14}">${s}</tspan><tspan x="${x}" y="${y}">+${Math.round(v)} W/m²</tspan></text>`:`<text class="rot p" x="${x}" y="${y}" text-anchor="${a}">${s.split(' ').pop()}</text>`};
  if(V.setas){// tamanho do animal em relação à vaca, para as setas chegarem ao corpo dele
-  const lv=r.aoSol?-r.sg:-1,cx0=X(xa),fx=bi.meio/1.05,mini=fx<.5,alt=ya+bi.alt,et=Q.telha*esc,xt=cx0+(mini?0:lv*Math.max(.62*sc*fx,10+et/2)),mt=(xt-cx)/sc,yt=Y(H+.3*(W/2-Math.abs(mt)))+5;
+  const lv=r.aoSol?-r.sg:-1,cx0=X(xa),fx=bi.meio/1.05,mini=fx<.5,alt=ya+bi.alt,et=Q.telha*esc,xt=cx0+(mini?0:lv*Math.max(.62*sc*fx,10+et/2)),mt=(xt-cx)/sc,yt=Y(H+inc*(W/2-Math.abs(mt)))+5;
   if(Q.telha>=1){seta(xt,yt,xt,yt+4,xt,Y(S.esp=='leite'&&(xt-cx0)/sc>.72?1.72:alt+(mini?.18:0)),Q.telha,IR);
   rot(xt+lv*(et/2+7),Math.min((yt+Y(alt))/2,Y(alt+.44)),'calor '+tel(),Q.telha,lv>0?'start':'end')}
   // piso: do lado livre, longe da parede
@@ -628,10 +648,10 @@ function graf(){
  el.innerHTML=o;
  const m=Math.max(...a),n=horas(a);let s=`Pico de ITGU de ${f(m)} às ${hh(a.indexOf(m)/2)}${q3?`, com ${f(n)} h por dia em perigo ou emergência`:''}.`;
  if(g){const mg=Math.max(...g),d=n-horas(g);s+=` O cenário guardado (linha tracejada) tinha pico de ${f(mg)}. `+(!q3?'':d?`O atual tem ${f(Math.abs(d))} h ${d<0?'a menos':'a mais'} nessas faixas.`:'As horas nessas faixas são iguais.')}
- $('cmp').textContent=s;$('limpar').hidden=!G;
+ $('cmp').textContent=s;for(const b of document.querySelectorAll('.apaga'))b.hidden=!G;
 }
 // Troca o animal: abre a instalação usual dele e mantém o clima, a hora e a orientação.
-const FIXO={zg:1.2,tunel:0,forro:0,calor:50,fan:0,neb:false,pos:0};
+const FIXO={zg:1.2,tunel:0,forro:0,calor:50,inc:30,lan:0,fan:0,neb:false,pos:0};
 const cria=k=>({...FIXO,...ESPECIES[k].ini,esp:k});
 $('esp').children[1].innerHTML=Object.entries(ESPECIES).map(([k,e])=>`<button type="button" data-e="${k}"><img src="img/animais/${k}.webp" alt="" width="270" height="180"><span>${e.n}</span></button>`).join('');
 $('esp').onclick=e=>{const k=e.target.dataset.e;if(!k||k==S.esp)return;Object.assign(S,cria(k));P=P0;por()};
@@ -641,8 +661,8 @@ function saidas(){
  for(const b of $('esp').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.e==S.esp);
  $('n-inst').innerHTML=`<b>${e.inst}.</b> ${e.txt}`;$('t-dia').textContent=`O dia inteiro d${e.a} ${e.s}`;$('l-pos').textContent=`Posição d${e.a} ${e.s}`;
  $('l-fan').textContent=tu?'Exaustores, velocidade do ar':`Ventilador, velocidade n${e.a} ${e.s}`;$('l-neb').textContent=(tu?'Placa evaporativa':'Nebulização')+' (6h às 18h)';
- $('fan').min=tu?.5:0;$('ab').parentElement.style.display=tu?'none':'';
- const o={hora:hh(S.hora),ori:eixo(S.ori),pd:f(S.pd,2)+' m',larg:S.larg+' m',bei:f(S.bei,2)+' m',ab:S.ab+'%',tmin:S.tmin+' °C',tmax:S.tmax+' °C',ur:S.ur+'%',vv:f(S.vv)+' m/s',fan:S.fan?f(S.fan)+' m/s':'desligado',pos:S.pos==0?'centro':Math.abs(S.pos)+'% para '+dir(S.ori+(S.pos>0?90:270))};
+ $('fan').min=tu?.5:0;$('ab').parentElement.style.display=$('l-telhado').style.display=tu?'none':'';
+ const o={hora:hh(S.hora),ori:eixo(S.ori),pd:f(S.pd,2)+' m',larg:S.larg+' m',bei:f(S.bei,2)+' m',ab:S.ab+'%',inc:S.inc+'%',lan:S.lan?f(S.lan)+' m':'sem',tmin:S.tmin+' °C',tmax:S.tmax+' °C',ur:S.ur+'%',vv:f(S.vv)+' m/s',fan:S.fan?f(S.fan)+' m/s':'desligado',pos:S.pos==0?'centro':Math.abs(S.pos)+'% para '+dir(S.ori+(S.pos>0?90:270))};
  $('l-ceu').hidden=S.auto;estado();
  for(const k in o)$('o-'+k).textContent=o[k];
 }
@@ -655,6 +675,11 @@ function painel(){
  $('nums').innerHTML=[[f(r.Tg)+' °C','globo negro n'+E().a+' '+E().s],[f(r.Ti)+' °C','ar no galpão'],[Math.round(r.ur)+'%','umidade relativa'],[f(r.Tt)+' °C','face inferior '+tel()],[Math.round(r.ctr)+' W/m²','carga térmica radiante'],[f(r.v,2)+' m/s','vento interno']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const Q=FLUXOS.parcelas(S,r),n=v=>`<b>${Math.round(v)}</b>`;
  $('partes').innerHTML=(V.setas?'<span><i></i>Setas laranja: calor a mais que '+(S.forro?'o forro':'a telha')+' e o piso mandam para '+E().a+' '+E().s+' por estarem mais quentes que o ar.</span><span><i class="s"></i>Seta amarela: sol direto n'+E().a+' '+E().s+'. Quanto mais grossa a seta, mais calor chega.</span>':'')+`<span>Toda superfície irradia, mesmo fria. Dos ${n(r.ctr)} W/m² de carga total, ${n(Q.telha)} vêm ${tel()}, ${n(Q.piso)} do piso, ${n(Q.sol)} do sol direto e ${n(Q.entorno)} do entorno.</span>`;
+ const h=(v,s)=>v?`<b>${f(Math.abs(v))} a ${v<0?'menos':'mais'}</b> que ${s}`:`<b>Igual</b> ${s.replace(/^o /,'ao ')}`,dg=G&&(Math.round(r.itgu*10)-Math.round(serie(G)[S.hora*2]*10))/10;
+ $('dif').hidden=!G;$('dif').innerHTML=G?(dg<0?'▼ ':dg>0?'▲ ':'')+h(dg,'o cenário guardado'+(G.esp&&G.esp!=S.esp?` (${ESPECIES[G.esp].n.toLowerCase()})`:'')):'';
+ $('n-guarda').textContent=G?'Ao lado do ITGU aparece a diferença para o cenário guardado, na mesma hora do dia.':'Guarde este cenário, mude o galpão e veja ao lado do ITGU quanto ele subiu ou desceu.';
+ $('n-inc').textContent=(S.telha==0&&S.inc<30?'Telhas cerâmicas pedem no mínimo de 25% a 30%, conforme o tipo, para não entrar água. ':'')+'Quanto mais inclinado, mais baixa fica a ponta do beiral e mais alta a cumeeira.';
+ $('n-lan').textContent=(S.lan?r.ql?`Agora saem por ele ${f(r.ql,2)} m³/s de ar quente por metro de galpão. `:'Com a nebulização, o ar do galpão está mais frio que o de fora e não sobe. ':'')+`Regra da Embrapa para aviários: pelo menos 10% da largura, aqui ${f(S.larg*.1)}\u00a0m.`;
  saidas();graf();leGlobo();
 }
 const desenha=()=>cena(modelo(S,anim?anim.h:S.hora));
@@ -691,7 +716,7 @@ calmo.addEventListener('change',()=>{if(anim){para();tudo()}botao();ligaAr()});b
  g.addEventListener('pointerup',solta);g.addEventListener('pointercancel',solta);g.addEventListener('lostpointercapture',solta);
  g.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:20,PageDown:-20}[e.key],p=e.key=='Home'?-100:e.key=='End'?100:d?P+d:null;if(p==null)return;e.preventDefault();vai(p);salva()});
 }
-const IDS=['auto','hora','ceu','ori','pd','larg','bei','ab','telha','tmin','tmax','ur','vv','fan','neb','pos'];
+const IDS=['auto','hora','ceu','ori','pd','larg','bei','ab','telha','inc','lan','tmin','tmax','ur','vv','fan','neb','pos'];
 // Busca de cidade e de clima na Open-Meteo, sem chave. O cenário só muda quando a resposta chega inteira.
 let pedido=0,recado='',refaz=null;
 const lugar=s=>s.cidade+(s.uf?` (${s.uf})`:'');
@@ -748,8 +773,8 @@ IDS.forEach(k=>$(k).addEventListener('input',e=>{if(k=='hora')para();S[k]=e.targ
  if(k=='auto'){recado='';refaz=null;const c=S.api;if(S.auto){if(chave(c)!=chave(S)){muda({});return}poeDia(S,c)}}
  por()}));
 $('reset').onclick=()=>{para();pedido++;recado='';refaz=null;S={...INI,...cria(S.esp)};P=P0;por()};
-$('guardar').onclick=()=>{G={...S};graf();tudo()};
-$('limpar').onclick=()=>{G=null;tudo()};
+for(const b of document.querySelectorAll('.guarda'))b.onclick=()=>{G={...S};tudo()};
+for(const b of document.querySelectorAll('.apaga'))b.onclick=()=>{G=null;tudo()};
 $('graf').addEventListener('click',e=>{para();const b=$('graf').getBoundingClientRect();S.hora=Math.max(0,Math.min(47,Math.round((e.clientX-b.left-34)/(b.width-44)*47)))/2;por()});
 // cada atividade tem um ou dois cenários prontos, com dias guardados na página
 const nomeMes=d=>['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][d.split('-')[1]-1];
@@ -782,9 +807,9 @@ function cena3(r){
  const el=$('cena'),lw=el.clientWidth,lh=el.clientHeight;if(!lw)return;
  const zm=Math.max(1,Math.sqrt(lw/760)),w=lw/zm,h=lh/zm,vb=`0 0 ${w} ${h}`;for(const s of[el,$('frente')])if(s.getAttribute('viewBox')!=vb)s.setAttribute('viewBox',vb);
  if(el.firstChild)el.innerHTML='';
- const am=w>=560,vi=C3.vista(S,r,lw,lh,azimute(),zoomA),lu=vi.lu,ZV=lu.z,ya=lu.y,vira=lu.lado,px=(x,y,z=ZV)=>{const p=vi.proj(x,y,z);return[p[0]/zm,p[1]/zm]},sc=vi.e/zm,W=S.larg,b=S.bei,H=S.pd;
+ const am=w>=560,vi=C3.vista(S,r,lw,lh,azimute(),zoomA),lu=vi.lu,ZV=lu.z,ya=lu.y,vira=lu.lado,px=(x,y,z=ZV)=>{const p=vi.proj(x,y,z);return[p[0]/zm,p[1]/zm]},sc=vi.e/zm,W=S.larg,b=S.bei,H=S.pd,tl=telhadoDe(S);
  vi.longe=longe(r.z);
- geo={w,h,sc:sc*Math.cos(vi.az),u:zm,vaca:lu.x,W,H,v:r.v,zg:S.zg||1.2,zv:ZV,tunel:!!S.tunel,px,az:vi.az,y0:0,cx:0};poeGlobo();poeAr();
+ geo={w,h,sc:sc*Math.cos(vi.az),u:zm,vaca:lu.x,W,H,v:r.v,zg:S.zg||1.2,zv:ZV,tunel:!!S.tunel,ql:r.ql,tl,px,az:vi.az,y0:0,cx:0};poeGlobo();poeAr();
  const nb=Math.min(1,r.nub),up=Math.max(0,Math.min(1,(r.z.U+.12)/.5)),enc=r.nub*.32,cor=up>.45?'#1c2a33':'#f7f1e8',halo=up>.45?'#eeebda':'#14231b';
  $('corte').style.background=`linear-gradient(${mix([16,28,24],[222-14*nb,232-12*nb,226-6*nb],up)},${mix([30,46,38],[240,236,218],up)})`;
  const ceuP=z=>[z.P*vi.Rs,z.U*vi.Rs,vi.zc-longe(z)*vi.Rs],arcoK=[S.n,S.lat,S.ori].join();
@@ -807,7 +832,7 @@ function cena3(r){
   o+=`<path d="${d}${bx} ${by}" fill="none" stroke="#0c2a1b" stroke-width="${e+2.5}"/><path d="M${x1} ${y1}L${bx-hw*n} ${by+hw*c}L${bx+hw*n} ${by-hw*c}z" fill="${c_}" stroke="#0c2a1b" stroke-width="1.25" stroke-linejoin="round"/><path d="${d}${bx+1.5*c} ${by+1.5*n}" fill="none" stroke="${c_}" stroke-width="${e}"/>`};
  const rot=(x,y,s,v,a)=>{const g=am||zoomA>.5,l=g?s.length*7.4:36,X=a=='end'?Math.max(l+4,x):Math.min(w-l-4,x);o+=g?`<text class="rot" text-anchor="${a}"><tspan x="${X}" y="${y-14}">${s}</tspan><tspan x="${X}" y="${y}">+${Math.round(v)} W/m²</tspan></text>`:`<text class="rot p" x="${X}" y="${y}" text-anchor="${a}">${s.split(' ').pop()}</text>`};
  if(V.setas){
-  if(Q.telha>=1){const x=xa-vira*.35*fx,a=px(x,H+(S.forro?0:.3*(W/2-Math.abs(x)))),c=px(x,alt+.02+(mini&&!zoomA?.25:0));if(zoomA)a[1]=Math.max(a[1],a[1]+(Math.min(c[1]-30,34)-a[1])*zoomA);seta(a,[a[0],a[1]+2],c,Q.telha,IR);const q=Q.sol>0&&r.z.P*Math.cos(vi.az)+vi.longe*Math.sin(vi.az)<0?1:-1;rot(a[0]+q*(Q.telha*esc/2+7),(a[1]+c[1])/2+(am?8:4)-(q>0?10:0),'calor '+tel(),Q.telha,q>0?'start':'end')}
+  if(Q.telha>=1){const x=xa-vira*.35*fx,a=px(x,H+(S.forro?0:tl.inc*(W/2-Math.abs(x)))),c=px(x,alt+.02+(mini&&!zoomA?.25:0));if(zoomA)a[1]=Math.max(a[1],a[1]+(Math.min(c[1]-30,34)-a[1])*zoomA);seta(a,[a[0],a[1]+2],c,Q.telha,IR);const q=Q.sol>0&&r.z.P*Math.cos(vi.az)+vi.longe*Math.sin(vi.az)<0?1:-1;rot(a[0]+q*(Q.telha*esc/2+7),(a[1]+c[1])/2+(am?8:4)-(q>0?10:0),'calor '+tel(),Q.telha,q>0?'start':'end')}
   if(Q.piso>=1){const g=Math.cos(vi.az),f=mini?fx+.35*(1-zoomA):fx,a=px(xa-1.75*f,.02+(ya?ya-.35:0),ZV+.35*f),c=px(xa-(mini?.9*f:.72*fx),ya+bi.alt*.5,ZV+.28*f);seta(a,[a[0]+2,c[1]],c,Q.piso,IR);rot(a[0]-Q.piso*esc/2-6,a[1]+(am?2:0),'calor do piso',Q.piso,'end')}
   if(Q.sol>0){const L=vi.longe,q=r.sg,P=Math.abs(r.z.P),t0=Math.min((W/2-q*xa+b+1)/Math.max(.12,P),vi.Rs*.72)*(1-zoomA)+2.7*vi.p.perto*zoomA,em=t=>px(xa+r.z.P*t,ya+bi.alt*.78+r.z.U*t,ZV-L*t),t1=.42*fx,a=em(t0),c=em(t1),m=Math.hypot(sx-a[0],sy-a[1]);
    if(m>34)o+=`<path d="M${a[0]} ${a[1]}L${sx+(a[0]-sx)*20/m} ${sy+(a[1]-sy)*20/m}" stroke="#e0a100" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`;
@@ -827,10 +852,16 @@ function pintaAr3(){
  const n=44,L=.35*v,vai=W+L;c.strokeStyle='#3f93bd';c.lineWidth=1.7;c.lineCap='round';
  for(let i=0;i<n;i++){const p=(i*.7549+.31)%1*vai+arD,g=Math.floor(p/vai),x=p-g*vai,y=.3+(H-.5)*(((i+g*n)*.5698+.17)%1),z=-.3-C3.FD*.62*(((i+g*n)*.3819+.4)%1);
   c.globalAlpha=.7*Math.max(0,Math.min(1,x/.8,(vai-x)/.8));c.beginPath();c.moveTo(...px(Math.max(0,x-L)-W/2,y,z));c.lineTo(...px(Math.min(W,x)-W/2,y,z));c.stroke()}
+ // lanternim: o ar quente sobe, passa pela abertura da cumeeira e sai pelos dois lados
+ const{tl,ql}=geo;if(!tl.ul||!ql)return;
+ const vl=ql/(2*tl.ul),Ll=Math.max(.3,.35*vl);
+ for(let i=0;i<22;i++){const q=i%2?1:-1,P=[[q*W*(.08+.2*((i*.618)%1)),H*.8],[q*tl.ul*(.2+.6*((i*.377)%1)),tl.yl],[q*(tl.ul+1.1),tl.yl+tl.hl*.55]],l=[0,1].map(j=>Math.hypot(P[j+1][0]-P[j][0],P[j+1][1]-P[j][1])),F=l[0]+l[1]+Ll;
+  const s=((i*.7549+.31)%1*F+arD*vl/Math.max(.15,v))%F,z=-.3-C3.FD*.75*((i*.3819+.4)%1),em=s=>{s=Math.max(0,Math.min(l[0]+l[1],s));const j=s>l[0]?1:0,u=(s-(j?l[0]:0))/l[j];return px(P[j][0]+(P[j+1][0]-P[j][0])*u,P[j][1]+(P[j+1][1]-P[j][1])*u,z)};
+  c.globalAlpha=.9*Math.max(0,Math.min(1,s/.5,(F-s)/.4));c.beginPath();c.moveTo(...em(s-Ll));if(s-Ll<l[0]&&s>l[0])c.lineTo(...em(l[0]));c.lineTo(...em(s));c.stroke()}
 }
 function modo(){const t=HOJE3();$('n-3d').hidden=!t;$('perto').hidden=$('tres').hidden=!t;$('corte').classList.toggle('d3',!!t);if(!t)$('corte').style.background='';$('perto').textContent=zoom?'Ver o galpão todo':'Ver '+E().a+' '+E().s+' de perto';$('perto').setAttribute('aria-pressed',!!zoom)}
 $('perto').onclick=()=>{zoom=zoom?0:1;modo();if(calmo.matches){zoomA=zoom;desenha();return}cancelAnimationFrame(zoomT);const a=zoomA,t0=performance.now(),f=()=>{const t=Math.min(1,(performance.now()-t0)/420);zoomA=a+(zoom-a)*t;desenha();if(t<1)zoomT=requestAnimationFrame(f)};f()};
-import('./js/cena3d.js').then(m=>{C3=m.cria($('tres'));$('tres').addEventListener('webglcontextlost',()=>{C3=null;modo();desenha()});modo();desenha()}).catch(e=>{C3=null;console.warn('Sem 3D neste aparelho, vale o corte em SVG.',e.message);modo();desenha()});
+import('./js/cena3d.js?v=2').then(m=>{C3=m.cria($('tres'));$('tres').addEventListener('webglcontextlost',()=>{C3=null;modo();desenha()});modo();desenha()}).catch(e=>{C3=null;console.warn('Sem 3D neste aparelho, vale o corte em SVG.',e.message);modo();desenha()});
 mostra();por();hot?.ready?hot.ready(ini):ini(hot?.data);
 }
 </script>
