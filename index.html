@@ -96,7 +96,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
     <svg width="1" height="1" aria-hidden="true"><path id="haste"/><path id="haste2"/><path d="M-17-5l-5 5 5 5M17-5l5 5-5 5"/><circle r="9"/><circle cx="-3" cy="-3.2" r="2.3"/></svg>
     <div id="lido"><b></b><b></b><span></span></div>
    </div><div id="pontos" hidden></div><i id="alvo" hidden></i><div id="dica" role="group" aria-labelledby="d-t" hidden><b id="d-t"></b><button type="button" id="d-x" aria-label="Fechar a dica">×</button><div aria-live="polite"><p id="d-p"></p><p id="d-a"></p></div><button type="button" id="d-ir"></button></div></div>
-  <div id="res" aria-live="polite"><div class="ind"><b id="itgu"></b><p><b>ITGU</b> <span id="classe"></span><small id="dif" hidden></small></p></div><div class="ind"><b id="itu"></b><p><b>ITU</b> <span>Sem radiação</span><small id="difu" hidden></small></p></div><svg id="mini" aria-hidden="true"></svg><small id="diz"></small></div>
+  <div id="res" aria-live="polite"><div class="ind"><b id="itgu"></b><p><b>ITGU</b> <span id="classe"></span><small id="dif" hidden></small></p></div><div class="ind"><b id="itu"></b><p><b>ITU</b> <span id="classeu"></span><small id="difu" hidden></small></p></div><svg id="mini" aria-hidden="true"></svg><small id="diz"></small></div>
  </div>
  <div id="ctl">
   <div id="abas" role="tablist" aria-label="Controles do laboratório"><button type="button" role="tab" id="t-animal" data-a="animal" aria-controls="a-animal">Animal</button><button type="button" role="tab" id="t-clima" data-a="clima" aria-controls="a-clima">Clima</button><button type="button" role="tab" id="t-galpao" data-a="galpao" aria-controls="a-galpao">Galpão</button><button type="button" role="tab" id="t-vent" data-a="vent" aria-controls="a-vent">Ventilação</button><button type="button" role="tab" id="t-num" data-a="num" aria-controls="a-num">Números</button></div>
@@ -155,7 +155,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 #cmp{margin-top:12px;max-width:70ch;font-size:17px}.bt{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 <section class="band" id="dia">
- <div class="top"><div><h2 id="t-dia"></h2><p style="margin-top:6px"><span class="traco">ITGU</span> e <span class="traco ku">ITU</span> a cada meia hora. Toque no gráfico para mudar a hora.<span id="n-faixas"> As faixas de cor valem para o ITGU.</span></p></div>
+ <div class="top"><div><h2 id="t-dia"></h2><p style="margin-top:6px"><span class="traco">ITGU</span> e <span class="traco ku">ITU</span> a cada meia hora. Toque no gráfico para mudar a hora.<span id="n-faixas"></span></p></div>
  <div class="bt"><button class="main guarda">Guardar para comparar</button><button class="apaga" hidden>Apagar guardado</button></div></div>
  <svg id="graf" role="img" aria-label="ITGU e ITU ao longo de 24 horas"></svg>
  <p id="cmp" aria-live="polite"></p>
@@ -170,7 +170,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 
 <style>
 #mod{background:var(--marca);color:#fff}#mod .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin-top:18px}
-#mod .marcas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 36px;width:fit-content;max-width:100%;margin:12px 0;padding:20px 24px;border-radius:8px;background:#f7f1e8}#mod .marcas img{display:block;max-width:100%;height:auto}#mod .neap{width:180px}#mod .ufg{width:220px}#mod p,#mod li{max-width:65ch}#mod ul{margin:8px 0 0;padding-left:20px}#mod .eq{font-weight:600;font-size:18px;margin-top:8px}
+#mod .marcas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 36px;width:fit-content;max-width:100%;margin:12px 0;padding:20px 24px;border-radius:8px;background:#f7f1e8}#mod .marcas img{display:block;max-width:100%;height:auto}#mod .neap{width:180px}#mod .ufg{width:220px}#mod p,#mod li{max-width:65ch}#mod ul{margin:8px 0 0;padding-left:20px}#mod .eq{font-weight:600;font-size:18px;margin-top:8px}#mod a{color:inherit}#mod table{border-collapse:collapse;margin-top:8px;width:100%;max-width:440px}#mod th,#mod td{padding:5px 8px 5px 0;border-bottom:1px solid rgba(247,241,232,.25);text-align:right}#mod tr>:first-child{text-align:left;font-weight:500}#mod thead th{font-size:14px;font-weight:600}
 @media(max-width:700px){#mod .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="mod"><h2>O que o modelo faz e o que ele não faz</h2>
@@ -188,8 +188,13 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;font-size:19p
 <div><h3>Faixas de ITGU, só para vacas leiteiras</h3>
 <ul><li>Abaixo de 74: conforto</li><li>74 a 79: alerta</li><li>79 a 84: perigo</li><li>Acima de 84: emergência</li></ul>
 <p style="margin-top:8px">Classificação difundida a partir de Baêta (1985). Confira na fonte original antes de citar.</p>
-<p style="margin-top:8px">Nas outras espécies, o ITGU e o ITU aparecem sem classificação até os limites delas serem definidos.</p>
-<p style="margin-top:8px">O ITU aparece sem faixas, porque os limites para vacas leiteiras mudam conforme o autor.</p></div>
+<h3 style="margin-top:20px">Faixas de ITU, em cinco espécies</h3>
+<table><thead><tr><th>A partir de</th><th>Alerta</th><th>Perigo</th><th>Emergência</th></tr></thead><tbody id="t-itu"></tbody></table>
+<p style="margin-top:8px">Abaixo do primeiro valor é conforto. Fontes: Baêta e Souza (2010), bovinos de corte; <a href="https://doi.org/10.3389/fvets.2020.522551">Athaíde et al. (2020)</a>, bubalinos; <a href="https://doi.org/10.3389/fvets.2026.1789845">Andrade et al. (2026)</a>, ovinos; <a href="https://pesquisa.bvsalud.org/bvs-vet/resource/pt/vti-16243">Cecchin et al. (2017)</a>, suínos; <a href="https://doi.org/10.1590/1678-4162-10831">Oliveira et al. (2019)</a>, frangos de corte.</p>
+<ul><li>Os valores de suínos são para crescimento e terminação, e os de ovinos, para fêmeas de 10 a 18 meses. A fonte dos ovinos chama essas faixas de estresse leve, moderado e severo.</li>
+<li>Os de bubalinos são a classificação geral do índice, sem validação para a espécie, e vêm de outra fórmula do ITU, com a umidade relativa. O resultado das duas fórmulas pode diferir em 1 a 3 pontos.</li>
+<li>O ITU não conta a radiação do sol nem a da telha. Um animal ao sol pode estar pior do que a faixa mostra.</li></ul>
+<p style="margin-top:8px">Vacas leiteiras, poedeiras, caprinos e equinos ainda estão sem faixas de ITU. O ITGU tem faixas só para vacas leiteiras.</p></div>
 <div><h3>Limites</h3>
 <ul><li>É um modelo simplificado para comparar soluções em aula. Não substitui medição, CFD nem projeto.</li>
 <li>Não considera inércia térmica, sol pelos oitões nem vizinhança.</li>
@@ -317,28 +322,28 @@ return{parcelas,excesso};
 <script>
 // Espécies, animais e instalações do laboratório. Bloco separado: não altera o modelo.
 // ---- Tabela de espécies ----
-// faixas: os três limites de ITGU entre conforto, alerta, perigo e emergência. null = ainda não definidos:
-// a página mostra o ITGU sem classificar. Para definir, basta trocar por três números, como em faixas:[74,79,84].
+// faixas (ITGU) e itu (ITU): os três limites entre conforto, alerta, perigo e emergência. null = ainda não definidos:
+// a página mostra o índice sem classificar. Para definir, basta trocar por três números, como em faixas:[74,79,84].
 // ini: galpão com que a espécie abre. zg: altura do globo negro (m). tunel: comprimento do aviário em pressão negativa (m).
 // forro: resistência térmica extra entre a telha e o animal (m² K/W). calor: calor sensível dos animais (W/m² de piso).
 const ESPECIES={
- leite:{n:'Bovinos de leite',a:'a',s:'vaca',inst:'Galpão aberto',txt:'Galpão com laterais abertas, o cenário original do laboratório.',faixas:[74,79,84],
+ leite:{n:'Bovinos de leite',a:'a',s:'vaca',inst:'Galpão aberto',txt:'Galpão com laterais abertas, o cenário original do laboratório.',faixas:[74,79,84],itu:null,
   ini:{pd:3.5,larg:12,bei:1,ab:80}},
- corte:{n:'Bovinos de corte',a:'o',s:'boi',inst:'Curral com cobertura',txt:'Curral de réguas de madeira com uma área coberta de 3 m de pé-direito. O cálculo vale para o boi debaixo da cobertura.',faixas:null,
+ corte:{n:'Bovinos de corte',a:'o',s:'boi',inst:'Curral com cobertura',txt:'Curral de réguas de madeira com uma área coberta de 3 m de pé-direito. O cálculo vale para o boi debaixo da cobertura.',faixas:null,itu:[75,79,84],
   ini:{pd:3,larg:8,bei:.5,ab:100}},
- frango:{n:'Aves de corte',a:'o',s:'frango',inst:'Aviário de pressão negativa',txt:'Laterais fechadas por cortinas, forro e exaustores na ponta, que puxam o ar pelo comprimento de 125 m. O vento de fora não entra. Mostra aves adultas; os pintinhos precisam de outro ambiente. O calor das aves e o isolamento do forro são estimativas provisórias.',faixas:null,
+ frango:{n:'Aves de corte',a:'o',s:'frango',inst:'Aviário de pressão negativa',txt:'Laterais fechadas por cortinas, forro e exaustores na ponta, que puxam o ar pelo comprimento de 125 m. O vento de fora não entra. Mostra aves adultas; os pintinhos precisam de outro ambiente. O calor das aves e o isolamento do forro são estimativas provisórias.',faixas:null,itu:[74,79,84],
   ini:{pd:2.5,larg:12,bei:.5,ab:0,zg:.3,tunel:125,forro:.2,calor:150,fan:2.5,neb:true}},
- postura:{n:'Aves de postura',a:'a',s:'poedeira',inst:'Galpão aberto com gaiolas',txt:'Gaiolas em dois andares, a 0,70 m e 1,70 m do piso, em galpão aberto e sem cortinas.',faixas:null,
+ postura:{n:'Aves de postura',a:'a',s:'poedeira',inst:'Galpão aberto com gaiolas',txt:'Gaiolas em dois andares, a 0,70 m e 1,70 m do piso, em galpão aberto e sem cortinas.',faixas:null,itu:null,
   ini:{pd:3,larg:9,bei:1,ab:100}},
- suino:{n:'Suínos',a:'o',s:'suíno',inst:'Galpão de terminação',txt:'Baias coletivas com muretas de 0,90 m, corredor no meio e piso ripado junto às laterais. Mostra suínos em terminação; os leitões precisam de outro ambiente.',faixas:null,
+ suino:{n:'Suínos',a:'o',s:'suíno',inst:'Galpão de terminação',txt:'Baias coletivas com muretas de 0,90 m, corredor no meio e piso ripado junto às laterais. Mostra suínos em terminação; os leitões precisam de outro ambiente.',faixas:null,itu:[75,80,85],
   ini:{pd:3,larg:10,bei:1,ab:70,zg:.6,pos:-55}},
- ovino:{n:'Ovinos',a:'a',s:'ovelha',inst:'Aprisco de piso batido',txt:'Aprisco no nível do chão, com cama e parede lateral de 1,10 m.',faixas:null,
+ ovino:{n:'Ovinos',a:'a',s:'ovelha',inst:'Aprisco de piso batido',txt:'Aprisco no nível do chão, com cama e parede lateral de 1,10 m.',faixas:null,itu:[72,79,89],
   ini:{pd:2.75,larg:8,bei:1,ab:60,zg:.6}},
- caprino:{n:'Caprinos',a:'a',s:'cabra',inst:'Aprisco suspenso',txt:'Piso ripado a 1,50 m do chão, com rampa. As fezes caem pelos vãos e o piso fica seco. O pé-direito é medido a partir das ripas.',faixas:null,
+ caprino:{n:'Caprinos',a:'a',s:'cabra',inst:'Aprisco suspenso',txt:'Piso ripado a 1,50 m do chão, com rampa. As fezes caem pelos vãos e o piso fica seco. O pé-direito é medido a partir das ripas.',faixas:null,itu:null,
   ini:{pd:2.75,larg:8,bei:1,ab:60,zg:.6}},
- equino:{n:'Equinos',a:'o',s:'cavalo',inst:'Cavalariça com baias',txt:'Baias de 4 m dos dois lados e corredor no meio.',faixas:null,
+ equino:{n:'Equinos',a:'o',s:'cavalo',inst:'Cavalariça com baias',txt:'Baias de 4 m dos dois lados e corredor no meio.',faixas:null,itu:null,
   ini:{pd:3.5,larg:11,bei:1,ab:50,pos:-80}},
- bufalo:{n:'Bubalinos',a:'a',s:'búfala',inst:'Galpão aberto com banho',txt:'Galpão aberto ao lado de uma aguada para banho. O cálculo vale para a búfala no galpão e não inclui o alívio da água.',faixas:null,
+ bufalo:{n:'Bubalinos',a:'a',s:'búfala',inst:'Galpão aberto com banho',txt:'Galpão aberto ao lado de uma aguada para banho. O cálculo vale para a búfala no galpão e não inclui o alívio da água.',faixas:null,itu:[71,79,84],
   ini:{pd:3.5,larg:12,bei:1,ab:100}}};
 // Desenho de cada animal, de perfil, com as patas em y=0 e a cabeça para a direita.
 // m é o tamanho de uma unidade do desenho em metros; alt é a altura do dorso e meio é a metade do comprimento, em metros.
@@ -470,8 +475,9 @@ const P0=70;let P=P0;
 const f=(x,d=1)=>x.toFixed(d).replace('.',',').replace('-','−');
 const E=()=>ESPECIES[S.esp],Nome=()=>E().a.toUpperCase()+' '+E().s,tel=()=>S.forro?'do forro':'da telha';
 const CL=[['Conforto','O animal está em equilíbrio com o ambiente'],['Alerta','Comece a ventilar e observe a ofegação'],['Perigo','A produção tende a cair, é hora de climatizar'],['Emergência','Risco à saúde do animal, aja agora']];
-// faixa do ITGU para a espécie; −1 quando os limites dela ainda não foram definidos
-const cl=i=>{const q=E().faixas;return q?i<q[0]?0:i<q[1]?1:i<q[2]?2:3:-1},corF=c=>c<0?'var(--ink)':`var(--c${c})`;
+// classe do ITGU (cl) e do ITU (clU) para a espécie; −1 quando os limites dela ainda não foram definidos
+// usa o valor com uma casa, o mesmo que aparece na tela
+const classe=(v,q,i=Math.round(v*10)/10)=>q?i<q[0]?0:i<q[1]?1:i<q[2]?2:3:-1,cl=i=>classe(i,E().faixas),clU=i=>classe(i,E().itu),corF=c=>c<0?'var(--ink)':`var(--c${c})`;
 // sem sol direto: claridade antes de nascer e depois de se pôr, ou noite fechada
 const turno=r=>r.z.U<-.17?'Noite':r.z.E>0?'Amanhecer':'Anoitecer';
 const hh=h=>Math.floor(h)+'h'+(h%1?'30':'');
@@ -665,36 +671,37 @@ function poeGlobo(){
  const e=Math.max(4,Math.min(w-L-4,gx>=vaca?x-14:x-L+14));$('lido').style.transform=`translateX(${(e-x+26).toFixed(1)}px)`;
 }
 function leGlobo(){
- const r=modelo({...S,pos:P},S.hora),c=cl(r.itgu),[b,iu,u]=$('lido').children,vu=f(AMBIENCIA.itu(r));gx=r.x;
- b.textContent='ITGU '+f(r.itgu);b.style.color=corF(c);iu.textContent='ITU '+vu;u.textContent='Tg '+f(r.Tg)+' °C';
+ const r=modelo({...S,pos:P},S.hora),c=cl(r.itgu),[b,iu,u]=$('lido').children,iv=AMBIENCIA.itu(r),vu=f(iv),cu=clU(iv);gx=r.x;
+ b.textContent='ITGU '+f(r.itgu);b.style.color=corF(c);iu.textContent='ITU '+vu;iu.style.color=cu<0?'':corF(cu);u.textContent='Tg '+f(r.Tg)+' °C';
  const g=$('globo'),m=Math.abs(gx);g.setAttribute('aria-valuenow',Math.round(P));
- g.setAttribute('aria-valuetext',`${m<.05?'no centro':f(m)+' m do centro, para '+dir(S.ori+(gx>0?90:270))}. ITGU ${f(r.itgu)}${c<0?'':', '+CL[c][0].toLowerCase()}. ITU ${vu}. Temperatura de globo ${f(r.Tg)} °C${r.dia?r.aoSol?', ao sol':', na sombra':''}`);
+ g.setAttribute('aria-valuetext',`${m<.05?'no centro':f(m)+' m do centro, para '+dir(S.ori+(gx>0?90:270))}. ITGU ${f(r.itgu)}${c<0?'':', '+CL[c][0].toLowerCase()}. ITU ${vu}${cu<0?'':', '+CL[cu][0].toLowerCase()}. Temperatura de globo ${f(r.Tg)} °C${r.dia?r.aoSol?', ao sol':', na sombra':''}`);
  poeGlobo();
 }
 // A curva do dia não depende da hora escolhida: guarda as últimas para não repetir a conta
 const feitas=new Map();
 const serie=s=>{const k=JSON.stringify({...s,hora:0});if(!feitas.has(k)){if(feitas.size>5)feitas.clear();const g=[],u=[];for(let i=0;i<48;i++){const r=modelo(s,i/2);g.push(r.itgu);u.push(AMBIENCIA.itu(r))}feitas.set(k,{g,u})}return feitas.get(k)};
-const horas=a=>a.filter(v=>cl(v)>1).length/2;
+const horas=(a,q)=>a.filter(v=>classe(v,q)>1).length/2;
 function graf(){
  const el=$('graf'),w=el.clientWidth,h=el.clientHeight;if(!w)return;
  const{g:a,u}=serie(S),g=G&&serie(G),all=[...a,...u,...g?[...g.g,...g.u]:[]],lo=Math.min(62,Math.floor(Math.min(...all))-1),hi=Math.max(90,Math.ceil(Math.max(...all))+2),l=34,rr=w-10,t=10,bt=h-28;
  const X=i=>l+(rr-l)*i/47,Y=v=>bt-(bt-t)*(v-lo)/(hi-lo);let o=`<rect x="${l}" y="${t}" width="${rr-l}" height="${bt-t}" fill="var(--bg)"/>`;
- const q3=E().faixas;if(!q3)for(let v=Math.ceil(lo/5)*5;v<hi;v+=5)o+=`<path d="M${l} ${Y(v)}H${rr}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+ const q3=E().faixas||E().itu;if(!q3)for(let v=Math.ceil(lo/5)*5;v<hi;v+=5)o+=`<path d="M${l} ${Y(v)}H${rr}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
  else[[lo,q3[0],0,'Conforto'],[q3[0],q3[1],1,'Alerta'],[q3[1],q3[2],2,'Perigo'],[q3[2],hi,3,'Emergência']].forEach(([p,q,c,n])=>{o+=`<rect x="${l}" y="${Y(q)}" width="${rr-l}" height="${Y(p)-Y(q)}" fill="var(--c${c})" opacity=".34" stroke="var(--bg)" stroke-width="2"/><text x="${l+8}" y="${Y(q)+17}">${n}</text>`;if(c)o+=`<text x="${l-6}" y="${Y(p)+5}" text-anchor="end">${p}</text>`});
  for(let k=0;k<24;k+=w<500?6:3)o+=`<text x="${X(k*2)}" y="${h-8}" text-anchor="${k?'middle':'start'}">${k}h</text>`;
  const pt=z=>z.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
  if(g)o+=`<path d="${pt(g.u)}" fill="none" stroke="var(--itu)" opacity=".75" stroke-width="2.5" stroke-dasharray="6 5"/><path d="${pt(g.g)}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
  const i=S.hora*2;o+=`<path d="M${X(i)} ${t}V${bt}" stroke="var(--ink)" opacity=".45"/><path d="${pt(u)}" fill="none" stroke="var(--itu)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${X(i)}" cy="${Y(u[i])}" r="7" fill="var(--itu)" stroke="#0c2a1b" stroke-width="2.5"/><path d="${pt(a)}" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${X(i)}" cy="${Y(a[i])}" r="7" fill="#ffc421" stroke="var(--ink)" stroke-width="2.5"/>`;
  el.innerHTML=o;
- const pico=z=>Math.max(...z),as=z=>hh(z.indexOf(pico(z))/2),n=horas(a);let s=`Pico de ITGU de ${f(pico(a))} às ${as(a)}${q3?`, com ${f(n)} h por dia em perigo ou emergência`:''}. Pico de ITU de ${f(pico(u))} às ${as(u)}.`;
- if(g){const d=n-horas(g.g);s+=` No cenário guardado (linhas tracejadas), os picos eram de ${f(pico(g.g))} no ITGU e ${f(pico(g.u))} no ITU. `+(!q3?'':d?`O atual tem ${f(Math.abs(d))} h ${d<0?'a menos':'a mais'} em perigo ou emergência.`:'As horas em perigo ou emergência são iguais.')}
- $('n-faixas').hidden=!q3;
+ const qg=E().faixas,qu=E().itu,pico=z=>Math.max(...z),fr=(n,z,q)=>`Pico de ${n} de ${f(pico(z))} às ${hh(z.indexOf(pico(z))/2)}${q?`, com ${f(horas(z,q))} h por dia em perigo ou emergência`:''}.`;let s=fr('ITGU',a,qg)+' '+fr('ITU',u,qu);
+ if(g){const d=(n,z,y,q)=>{if(!q)return'';const v=horas(z,q)-horas(y,q);return v?` Pelo ${n}, o atual tem ${f(Math.abs(v))} h ${v<0?'a menos':'a mais'} em perigo ou emergência.`:` Pelo ${n}, as horas em perigo ou emergência são iguais.`};
+  s+=` No cenário guardado (linhas tracejadas), os picos eram de ${f(pico(g.g))} no ITGU e ${f(pico(g.u))} no ITU.`+d('ITGU',a,g.g,qg)+d('ITU',u,g.u,qu)}
+ $('n-faixas').textContent=q3?` As faixas de cor valem para o ${qg?'ITGU':'ITU'}.`:'';
  $('cmp').textContent=s;for(const b of document.querySelectorAll('.apaga'))b.hidden=!G;
 }
 // O mesmo dia em miniatura, junto do ITGU e do ITU. Tocar ou arrastar muda a hora.
 function mini(){
  const el=$('mini'),w=el.clientWidth,h=el.clientHeight;if(!w)return;
- const{g:a,u}=serie(S),g=G&&serie(G),all=[...a,...u,...g?[...g.g,...g.u]:[]],lo=Math.min(...all)-1.5,hi=Math.max(...all)+1.5,bt=h-15,X=i=>7+(w-14)*i/47,Y=v=>bt-(bt-2)*(v-lo)/(hi-lo),q3=E().faixas,pt=z=>z.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''),i=S.hora*2;
+ const{g:a,u}=serie(S),g=G&&serie(G),all=[...a,...u,...g?[...g.g,...g.u]:[]],lo=Math.min(...all)-1.5,hi=Math.max(...all)+1.5,bt=h-15,X=i=>7+(w-14)*i/47,Y=v=>bt-(bt-2)*(v-lo)/(hi-lo),q3=E().faixas||E().itu,pt=z=>z.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''),i=S.hora*2;
  let o=`<rect width="${w}" height="${bt}" rx="4" fill="var(--field)"/>`;
  if(q3)[lo,...q3,hi].forEach((p,c,l)=>{const de=Math.max(lo,p),ate=Math.min(hi,l[c+1]??hi);if(c<4&&ate>de)o+=`<rect y="${Y(ate)}" width="${w}" height="${Y(de)-Y(ate)}" fill="var(--c${c})" opacity=".4"/>`});
  for(const k of[0,6,12,18])o+=`<text x="${X(k*2)}" y="${h-2}" text-anchor="${k?'middle':'start'}">${k}h</text>`;
@@ -719,6 +726,7 @@ new ResizeObserver(()=>$('lab').style.setProperty('--alto',$('stage').offsetHeig
 // Troca o animal: abre a instalação usual dele e mantém o clima, a hora e a orientação.
 const FIXO={zg:1.2,tunel:0,forro:0,calor:50,inc:30,lan:0,fan:0,neb:false,pos:0};
 const cria=k=>({...FIXO,...ESPECIES[k].ini,esp:k});
+$('t-itu').innerHTML=Object.values(ESPECIES).filter(e=>e.itu).map(e=>`<tr><th>${e.n}</th>${e.itu.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
 $('esp').children[0].innerHTML=Object.entries(ESPECIES).map(([k,e])=>`<button type="button" data-e="${k}"><img src="img/animais/${k}.webp" alt="" width="270" height="180"><span>${e.n}</span></button>`).join('');
 $('esp').onclick=e=>{const k=e.target.dataset.e;if(!k||k==S.esp)return;Object.assign(S,cria(k));P=P0;por()};
 function saidas(){
@@ -735,8 +743,8 @@ function saidas(){
 function painel(){
  const r=modelo(S,S.hora),c=cl(r.itgu);
  const itu=AMBIENCIA.itu(r),dif=(Math.round(r.itgu*10)-Math.round(itu*10))/10;
- $('itgu').textContent=f(r.itgu);$('itu').textContent=f(itu);$('itgu').style.color=$('classe').style.color=corF(c);
- $('classe').textContent=c<0?'Sem faixas':CL[c][0];$('diz').textContent=G?`Comparação com o cenário guardado${G.esp&&G.esp!=S.esp?` (${ESPECIES[G.esp].n.toLowerCase()})`:''}, às ${hh(S.hora)}.`:`Às ${hh(S.hora)}, ${r.dia?E().s+(r.aoSol?' ao sol':' na sombra'):turno(r).toLowerCase()}. ${c<0?'Limites desta espécie ainda não definidos':CL[c][1]}.`;
+ $('itgu').textContent=f(r.itgu);$('itu').textContent=f(itu);$('itgu').style.color=$('classe').style.color=corF(c);const cu=clU(itu);$('itu').style.color=$('classeu').style.color=cu<0?'':corF(cu);$('classeu').textContent=cu<0?'Sem faixas':CL[cu][0];
+ $('classe').textContent=c<0?'Sem faixas':CL[c][0];$('diz').textContent=G?`Comparação com o cenário guardado${G.esp&&G.esp!=S.esp?` (${ESPECIES[G.esp].n.toLowerCase()})`:''}, às ${hh(S.hora)}.`:`Às ${hh(S.hora)}, ${r.dia?E().s+(r.aoSol?' ao sol':' na sombra'):turno(r).toLowerCase()}. ${c>=0?CL[c][1]:cu>=0?'Faixa do ITU, que não conta a radiação':'Limites desta espécie ainda não definidos'}.`;
  $('dizu2').textContent='ITU: só temperatura e umidade do ar. '+(dif?`O ITGU está ${f(Math.abs(dif))} ${dif>0?'acima':'abaixo'}.`:'O ITGU é igual.');
  $('nums').innerHTML=[[f(r.Tg)+' °C','globo negro n'+E().a+' '+E().s],[f(r.Ti)+' °C','ar no galpão'],[Math.round(r.ur)+'%','umidade relativa'],[f(r.Tt)+' °C','face inferior '+tel()],[Math.round(r.ctr)+' W/m²','carga térmica radiante'],[f(r.v,2)+' m/s','vento interno']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const Q=FLUXOS.parcelas(S,r),n=v=>`<b>${Math.round(v)}</b>`;
@@ -899,7 +907,7 @@ const corMapa=v=>{let i=0;while(i<RAMPA.length-2&&v>RAMPA[i+1][0])i++;const[a,c]
 // onde vão os números do mapa: espalhados na largura e, se há uma faixa de sol, um deles no meio dela
 const lugaresMapa=am=>{const L=am?[-.42,-.21,0,.21,.42]:[-.4,0,.4],n=MV.length,a=Math.min(...MV),b=Math.max(...MV),c=(a+b)/2;if(b-a<2)return L.map(q=>[q,q]);let i=MV.indexOf(b),j=i;while(i>0&&MV[i-1]>c)i--;while(j<n-1&&MV[j+1]>c)j++;const m=(i+j+1)/2/n-.5,d=Math.max(-.44,Math.min(.44,m));return[...L.filter(q=>Math.abs(q-d)>(am?.15:.3)).map(q=>[q,q]),[d,m]]};
 // no modelo, a temperatura e a umidade do ar são iguais em todo o galpão, então o ITU é um só
-const ituJa=()=>f(AMBIENCIA.itu(modelo(S,anim?anim.h:S.hora)));
+const ituJa=()=>AMBIENCIA.itu(modelo(S,anim?anim.h:S.hora)),nomeU=v=>f(v)+(clU(v)<0?'':', '+CL[clU(v)][0].toLowerCase());
 const itguEm=x=>modelo({...S,pos:x/(S.larg/2-1.2)*100},anim?anim.h:S.hora).itgu;
 $('leg').querySelector('i').style.background=`linear-gradient(90deg,${RAMPA.map(([v,c])=>`rgb(${c}) ${((v-66)/28*100).toFixed(0)}%`)})`;$('leg-n').innerHTML=[66,73,80,87,94].map(v=>`<b>${v}</b>`).join('');
 $('mapa').onclick=()=>{mapaV=!mapaV;$('mapa').setAttribute('aria-pressed',mapaV);$('leg').hidden=!mapaV;if(mapaV&&!mapaDito){mapaDito=true;dica={p:'mapa',esp:S.esp,em:[0,.1,-1]}}else if(!mapaV&&dica?.p=='mapa')dica=null;desenha()};
@@ -939,7 +947,7 @@ function cena3(r){
  if(S.neb&&!S.tunel&&S.hora>=6&&S.hora<=18)for(let i=0;i<60;i++){const a=(i*.618)%1,c=(i*.377)%1,[x,y]=px((a-.5)*W*.94,H*.95-c*H*.55,-.4-((i*.271)%1)*5);o+=`<circle cx="${x}" cy="${y}" r="${1.5+zoomA}" fill="#fff" stroke="#4d9cc4" stroke-width=".7"/>`}
  if(mini&&fora>0){const[x,y]=px(xa,ya+bi.alt*.5);o+=`<circle cx="${x}" cy="${y}" r="${Math.max(9,.36*sc)}" fill="none" stroke="#0c2a1b" stroke-width="4.5" opacity="${fora}"/><circle cx="${x}" cy="${y}" r="${Math.max(9,.36*sc)}" fill="none" stroke="#fff" stroke-width="2.2" opacity="${fora}"/>`}
  if(mapaV)for(const[d,q]of lugaresMapa(am)){const[x,y]=px(d*W,.05,.05);if(x>16&&x<w-16&&y<h-10)o+=`<text class="itm" x="${x.toFixed(1)}" y="${(y+(am?16:13)).toFixed(1)}" text-anchor="middle">${f(itguEm(q*W))}</text>`}
- if(mapaV){const[a,b]=[Math.min(...MV),Math.max(...MV)].map(v=>f(v)),v=ituJa(),[x,y]=px(0,.05,.05);$('leg-g').textContent=`ITGU ${a==b?a:a+' a '+b}`;$('leg-u').innerHTML=`ITU ${v} no piso<span> todo</span>`;if(am)o+=`<text class="itm u" x="${(x-24).toFixed(1)}" y="${(y+40).toFixed(1)}" text-anchor="end">ITU ${v} no piso todo</text>`}
+ if(mapaV){const[a,b]=[Math.min(...MV),Math.max(...MV)].map(v=>f(v)),v=f(ituJa()),[x,y]=px(0,.05,.05);$('leg-g').textContent=`ITGU ${a==b?a:a+' a '+b}`;$('leg-u').innerHTML=`ITU ${v} no piso<span> todo</span>`;if(am)o+=`<text class="itm u" x="${(x-24).toFixed(1)}" y="${(y+40).toFixed(1)}" text-anchor="end">ITU ${v} no piso todo</text>`}
  const c3=cl(r.itgu);if(c3>=0){const[x,y]=px(xa+.55*fx,alt+.55-.2*zoomA),R=am||zoomA>.5?8:5;o+=`<circle cx="${x+(am?0:4)}" cy="${y-(am?0:4)}" r="${R}" fill="${['#5fc994','#ffc421','#ff9a4d','#ff5a60'][c3]}" stroke="#0c2a1b" stroke-width="2"/>`}
  o+=et(w/2,h-10,r.p>=.1?`Chuva de ${f(r.p)} mm em 1 h`:r.dia?(r.litp<.5?'Piso todo na sombra':Math.round(r.litp)+'% do piso com sol'):turno(r));
  $('frente').innerHTML=o;poeDica();ligaVida();
@@ -954,7 +962,7 @@ const ligaVida=()=>{if(viva3()&&!viId){viT=performance.now();viId=requestAnimati
 // O aluno toca em uma parte do desenho e lê o que ela faz, com o valor do cenário aberto. O botão Dicas mostra os pontos principais.
 const REGIAO={A:'Quente e úmida o ano todo. Com o ar úmido, a nebulização refresca menos, e a ventilação conta mais.',C:'Tem uma estação seca, com dias quentes e noites frescas. Na seca, a nebulização funciona melhor.',E:'Quente e seca, com chuva pouca e irregular. Com o ar seco, a nebulização funciona bem.',M:'Vai do litoral quente e úmido às serras frias. O projeto muda muito de uma cidade para outra.',P:'O verão é quente, e o inverno tem frio, vento e geada. O galpão precisa proteger dos dois.',T:'Muito quente, com uma época de cheia e outra de seca. O galpão precisa ficar em terreno alto.'};
 const EF=()=>E().a+' '+E().s,DICA={
- mapa:()=>['Mapa de calor','No piso, o ITGU em cada posição da largura. O ITU é um só: usa a temperatura e a umidade do ar, iguais no galpão todo neste cálculo. É uma aproximação, que não separa o comprimento do galpão nem o alcance do ventilador.',`ITGU de ${f(Math.min(...MV))} a ${f(Math.max(...MV))}. ITU de ${ituJa()}.${E().faixas?'':' As cores não são limites desta espécie.'}`],
+ mapa:()=>['Mapa de calor','No piso, o ITGU em cada posição da largura. O ITU é um só: usa a temperatura e a umidade do ar, iguais no galpão todo neste cálculo. É uma aproximação, que não separa o comprimento do galpão nem o alcance do ventilador.',`ITGU de ${f(Math.min(...MV))} a ${f(Math.max(...MV))}. ITU de ${nomeU(ituJa())}.${E().faixas?'':' As cores não são limites desta espécie.'}`],
  telha:r=>['Cobertura',`O sol esquenta a telha, e a face de baixo irradia calor para ${S.forro?'o forro, que segura parte dele':EF()}. Telha clara ou com isolante esquenta menos.`,`Face de baixo a ${f(r.Tt)} °C, ar do galpão a ${f(r.Ti)} °C.`,'galpao'],
  forro:r=>['Forro','Segura parte do calor da telha e, com as cortinas fechadas, forma o túnel por onde o ar corre.',`Ar do aviário a ${f(r.Ti)} °C.`],
  beiral:r=>['Beiral','É a parte do telhado que passa da parede. Barra a chuva e o sol baixo da manhã e da tarde.',`Beiral de ${f(S.bei,2)} m. ${piso3(r)}`,'galpao'],
@@ -980,7 +988,7 @@ const EF=()=>E().a+' '+E().s,DICA={
  ventilador:r=>['Ventilador','O vento tira calor da pele do animal. O ITGU mostra só uma parte desse alívio, e o ITU não mostra nenhuma.',`Ar a ${f(r.v)} m/s perto d${EF()}.`,'vent'],
  exaustor:r=>['Exaustores','Puxam o ar de uma ponta à outra do aviário. O vento na altura das aves é o que mais as refresca.',`Ar a ${f(r.v)} m/s.`,'vent'],
  sol:r=>['Sol','Ao longo do ano ele passa mais alto ou mais baixo no céu, e a sombra do galpão muda junto.',`Às ${hh(S.hora)}, está ${Math.round(Math.asin(Math.min(1,r.z.U))*57.296)}° acima do horizonte, na direção ${dir(Math.atan2(r.z.E,r.z.N)*57.296)}.`,'clima'],
- animal:r=>{const c=cl(r.itgu),n=E().s;return[n[0].toUpperCase()+n.slice(1),c<0?`Recebe calor da telha, do piso e do sol, e perde calor para o vento.`:['Respira com calma.','Já respira mais rápido, de boca fechada.','Respira rápido, saliva e estica o pescoço.','Respira de boca aberta, com a língua para fora. É calor intenso.'][c],`ITGU ${f(r.itgu)}${c<0?'':', '+CL[c][0].toLowerCase()}. ITU ${f(AMBIENCIA.itu(r))}.${c<0?' Os limites de conforto desta espécie ainda não foram definidos.':''}`,'animal']}};
+ animal:r=>{const c=cl(r.itgu),n=E().s;return[n[0].toUpperCase()+n.slice(1),c<0?`Recebe calor da telha, do piso e do sol, e perde calor para o vento.`:['Respira com calma.','Já respira mais rápido, de boca fechada.','Respira rápido, saliva e estica o pescoço.','Respira de boca aberta, com a língua para fora. É calor intenso.'][c],`ITGU ${f(r.itgu)}${c<0?'':', '+CL[c][0].toLowerCase()}. ITU ${nomeU(AMBIENCIA.itu(r))}.${c>=0?'':E().itu?' O ITGU ainda não tem limites para esta espécie.':' Os limites de conforto desta espécie ainda não foram definidos.'}`,'animal']}};
 const piso3=r=>!r.dia?'Agora não há sol.':r.litp<.5?'Agora o piso está todo na sombra.':`Agora ${Math.round(r.litp)}% do piso está com sol.`,ABA3={galpao:'Galpão',vent:'Ventilação',clima:'Clima',animal:'Animal'};
 let dica=null,marcas=false,dicaK='';
 // (x, y) na tela, a partir dos metros do desenho
